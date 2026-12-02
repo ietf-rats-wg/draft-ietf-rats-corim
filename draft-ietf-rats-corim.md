@@ -3022,10 +3022,13 @@ Once all the relations in the staging area have been processed, the CoRIM proces
 ~~~ pseudocode
 FUNC match_and_augment(acs: ACS, sa: StagingArea) -> ACS {
     FOREACH rel IN sa:
-        FOREACH item IN rel:
-            IF acs::MATCH(item.condition):
-                IF !acs::APPEND(item.addition):
-                    FAIL
+        IF TYPEOF(rel) == evs:
+            acs = series_match_and_augment(acs, rel)
+        ELSE:
+            FOREACH item IN rel:
+                IF acs::MATCH(item.condition):
+                    IF !acs::APPEND(item.addition):
+                        FAIL
 
     RETURN acs
 }
@@ -3084,7 +3087,7 @@ If the two match, the addition ECT is added to the ACS.
 
 ##### Processing `evs` Relations {#sec-proc-evs-rel}
 
-The Conditional Endorsement Series relation is processed using a modified `match_and_augment` function (see {{algo-match-and-augment}}) where SERIES-MATCH() calls MATCH() (see {{algo-series-match-and-augment}}).
+The `match_and_augment` function ({{algo-match-and-augment}}) passes each Conditional Endorsement Series relation to `series_match_and_augment` ({{algo-series-match-and-augment}}), because an `evs-item` contains a list of series items rather than a single `condition` and `addition`.
 
 Series items are evaluated in array order.
 The first series item that matches terminates processing of subsequent series items.
@@ -3092,21 +3095,15 @@ The first series item that matches terminates processing of subsequent series it
 The matched item is appended to the ACS.
 
 ~~~ pseudocode
-FUNC match_and_augment(acs: ACS, sa: StagingArea) -> ACS {
-    FOREACH rel IN sa:
-        FOREACH item IN rel:
-            IF ser-add = SERIES-MATCH(acs, item.series):
-                IF !acs::APPEND(ser-add):
+FUNC series_match_and_augment(acs: ACS, rel: evs) -> ACS {
+    FOREACH item IN rel:
+        FOREACH sitem IN item.series:
+            IF acs::MATCH(sitem.condition):
+                IF !acs::APPEND(sitem.addition):
                     FAIL
+                BREAK   // the first matching series item ends the series
 
     RETURN acs
-}
-
-FUNC SERIES-MATCH(acs: ACS, series: SERIES)
-    -> Endorsement-addition-ECT {
-    FOREACH sitem IN series:
-        IF acs::MATCH(sitem.condition):
-            RETURN sitem.addition
 }
 ~~~
 {: #algo-series-match-and-augment title="Series Match and Augment Algorithm"}
