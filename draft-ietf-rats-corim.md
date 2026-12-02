@@ -606,7 +606,7 @@ Additional data can be included in the COSE header map as per ({{Section 3 of -c
 The CWT Claims ({{-CWT_CLAIMS_COSE}}) map identifies the entity that created and signed the CoRIM.
 This ensures the consumer is able to identify credentials used to authenticate its signer.
 The CWT Claims map carries metadata about the CoRIM and its signer only.
-It does not carry Claims about an Attester.
+It MUST NOT carry Claims about an Attester.
 
 The following describes each child item of this group.
 
