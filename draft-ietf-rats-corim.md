@@ -2139,7 +2139,6 @@ All operation names are uppercase.
 | `acs::MATCH(condition)` | Test whether condition matches any entry in the ACS; the matching rules are relation-specific and defined in {{sec-comparison-rules}} |
 | `acs::APPEND(addition)` | Attempt to atomically append addition to the ACS; returns TRUE on success, or FALSE (leaving the ACS unchanged) if the relation-specific pre-condition on addition or post-condition on the resulting ACS, both defined in {{sec-match-and-augment}}, is not satisfied |
 | `x::MEMBEROF(collection)` | Test whether x is a member of collection |
-| `INDEXOF(x)` | Return the position of x within its enclosing sequence |
 {: #tbl-pseudocode-ops title="Primitive Operations"}
 
 
@@ -2823,7 +2822,7 @@ FUNC transform(
 {: #algo-ce-transform title="Conditional Endorsement Triple Transformation"}
 
 Each `conditional-endorsement-series-triple-record` ({{triple-ces}}) is transformed into an `evs-item` ({{fig-evs}}) as described in {{algo-ces-transform}}.
-(The pseudocode reuses the `mms_to_ems` function defined in {{algo-mm-to-em}}.)
+(The pseudocode reuses the `mm_to_em` and `mms_to_ems` functions defined in {{algo-mm-to-em}}.)
 
 The `conditional-endorsement-series-triple-record` contains a condition that is common to all series items.
 Each entry in the series is a `conditional-series-record` with conditions that have differing values and additions that are specific to those values.
@@ -2837,29 +2836,35 @@ FUNC transform(
     signer: [ + $crypto-key-type-choice ],
     profile: $profile-type-choice
 ) -> evs-item {
-    evsitem := evs-item::NEW()
-    FOREACH csr in T.series:
-       // stage the condition
-       sitem := series-item::NEW()
-       sitem.condition.environment = T.condition.environment
-       ems1 = mms_to_ems(T.condition.claims-list)
-       sitem.condition.element-list = ems1
-       ems2 := mms_to_ems(csr.condition)
-       sitem.condition.element-list::APPEND(ems2)
-       IF T.condition.authorized-by:
-           sitem.condition.authority = T.condition.authorized-by
-       ELIF csr.series.condition.authorized-by:
-           sitem.condition.authority = csr.series.condition.authorized-by
-       // stage the addition
-       sitem.addition.environment = T.condition.environment
-       ems3 = mms_to_ems(csr.addition)
-       sitem.addition.element-list = ems3
-       sitem.addition.cmtype = `endorsements`
-       sitem.addition.authority = signer
-       IF profile:
-           sitem.addition.profile = profile
-       evsitem[INDEXOF(sitem)] = sitem
-    RETURN evsitem
+    item := evs-item::NEW()
+
+    FOREACH csr IN T.series:
+        sitem := series-item::NEW()
+
+        // stage the condition: the common claims (possibly none)
+        // followed by the claims of this series entry
+        ect-cond := Endorsement-condition-ECT::NEW()
+        ect-cond.environment = T.common-condition.environment
+        FOREACH mm IN T.common-condition.claims-list:
+            ect-cond.element-list::APPEND(mm_to_em(mm))
+        ect-cond.element-list::APPEND(mms_to_ems(csr.condition))
+        IF T.common-condition.authorized-by:
+            ect-cond.authority = T.common-condition.authorized-by
+        sitem.condition::APPEND(ect-cond)
+
+        // stage the addition
+        ect-add := Endorsement-addition-ECT::NEW()
+        ect-add.environment = T.common-condition.environment
+        ect-add.element-list = mms_to_ems(csr.addition)
+        ect-add.cmtype = endorsements
+        ect-add.authority = signer
+        IF profile:
+            ect-add.profile = profile
+        sitem.addition::APPEND(ect-add)
+
+        item.series::APPEND(sitem)
+
+    RETURN item
 }
 ~~~
 {: #algo-ces-transform title="Conditional Endorsement Series Triple Transformation"}
