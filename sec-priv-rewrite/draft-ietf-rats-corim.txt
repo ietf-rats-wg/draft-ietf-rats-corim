@@ -5833,16 +5833,18 @@ Table of Contents
 10.3.  Compromise of a Signing Key
 
    If an attacker holds a signing key, they can issue CoRIMs that the
-   Verifier will accept as authentic.  The impact on security depends on
-   what the key is authorized for.  The worst-case scenario is the
-   ability to make an arbitrary Attester appraise as trustworthy.
+   Verifier will accept as authentic:
 
    *  Forged Reference Values and Endorsements corroborate Evidence from
       compromised or counterfeit Attesters.
 
    *  Forged Attest Key and Device Identity triples (Section 5.1.10,
-      Section 5.1.9) bind attacker-chosen keys to an Environment, so
-      that Evidence signed with those keys verifies.
+      Section 5.1.9) bind attacker-chosen keys to an Environment.  A
+      forged Attest Key makes Evidence signed with it verify.  A Device
+      Identity key is a generic key bound to the attesting Environment,
+      not only a key for Evidence, so a successful appraisal of the
+      Attester also enables the forged key in any other protocol or flow
+      that relies on the binding.
 
    *  Forged domain membership and trust dependency triples
       (Section 5.1.11) misrepresent the composition of a composite
