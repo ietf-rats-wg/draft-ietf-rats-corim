@@ -3821,9 +3821,9 @@ Addition Claims are added to the ACS record matching <code>common-condition</cod
             </h5>
 <p id="section-5.1.8.1-1">For consistent results, every series item condition MUST use the same measurement types; differing only in terms of measurement values.
 This requirement also extends to use of <code>mkey</code> in <code>measurement-map</code>.
-Series entries are ordered such that the most precise match is evaluated first and least precise match is evaluated last.
-The first series condition that matches terminates series matching and the endorsement values are added to the Attester's actual state.
-These restrictions ensure that evaluation order does not change the meaning of the triple during the appraisal process.<a href="#section-5.1.8.1-1" class="pilcrow">¶</a></p>
+Series entries are ordered, and only the first entry whose condition matches applies.
+The author of the triple is responsible for the order of the series entries.
+For example, a condition that matches a narrower set of values is placed before a condition that matches a broader set that includes it.<a href="#section-5.1.8.1-1" class="pilcrow">¶</a></p>
 <p id="section-5.1.8.1-2">Note: <code>authorized-by</code> in <code>common-condition</code> takes precedence over the <code>authorized-by</code> in <code>condition</code>.<a href="#section-5.1.8.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
@@ -6162,7 +6162,8 @@ If the two match, the addition ECT is added to the ACS.<a href="#section-8.3.4.3
 <a href="#section-8.3.4.3.2" class="section-number selfRef">8.3.4.3.2. </a><a href="#name-processing-evs-relations" class="section-name selfRef">Processing <code>evs</code> Relations</a>
               </h6>
 <p id="section-8.3.4.3.2-1">The Conditional Endorsement Series relation is processed using a modified <code>match_and_augment</code> function (see <a href="#algo-match-and-augment" class="auto internal xref">Figure 47</a>) where SERIES-MATCH() calls MATCH() (see <a href="#algo-series-match-and-augment" class="auto internal xref">Figure 48</a>).<a href="#section-8.3.4.3.2-1" class="pilcrow">¶</a></p>
-<p id="section-8.3.4.3.2-2">The first series item that matches terminates processing of subsequent series items.<a href="#section-8.3.4.3.2-2" class="pilcrow">¶</a></p>
+<p id="section-8.3.4.3.2-2">Series items are evaluated in array order.
+The first series item that matches terminates processing of subsequent series items.<a href="#section-8.3.4.3.2-2" class="pilcrow">¶</a></p>
 <p id="section-8.3.4.3.2-3">The matched item is appended to the ACS.<a href="#section-8.3.4.3.2-3" class="pilcrow">¶</a></p>
 <span id="name-series-match-and-augment-al"></span><div id="algo-series-match-and-augment">
 <figure id="figure-48">
