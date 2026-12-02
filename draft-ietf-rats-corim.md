@@ -2919,7 +2919,7 @@ Prior to adding a domain membership relation, a `domain-membership-triple-record
 
 ~~~ pseudocode
 FUNC transform(
-    T: domain-membership-triple-record
+    T: domain-membership-triple-record,
     signer: [ + $crypto-key-type-choice ],
     profile: $profile-type-choice
 ) -> domain-item {
