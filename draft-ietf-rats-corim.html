@@ -2228,7 +2228,10 @@ Described in <span>[<a href="#RFC9597" class="cite xref">RFC9597</a>]</span>.<a 
 Described in <a href="#sec-corim-meta" class="auto internal xref">Section 4.2.2.3</a>.<a href="#section-4.2.2.1-11.2.1" class="pilcrow">¶</a></p>
 </li>
             </ul>
-<p id="section-4.2.2.1-12">Documents MAY include both <code>CWT-Claims</code> and <code>corim-meta</code>, in which case the signer MUST ensure that their contents are semantically identical: the <code>CWT-Claims</code> issuer (<code>iss</code>) MUST have the same value as <code>signer-name</code> in <code>corim-meta</code>, and the <code>nbf</code> and <code>exp</code> values in the <code>CWT-Claims</code> MUST match the <code>signature-validity</code> in <code>corim-meta</code>.<a href="#section-4.2.2.1-12" class="pilcrow">¶</a></p>
+<p id="section-4.2.2.1-12">Documents MAY include both <code>CWT-Claims</code> and <code>corim-meta</code>, in which case the signer MUST ensure that their contents are semantically identical: the <code>CWT-Claims</code> issuer (<code>iss</code>) MUST have the same value as <code>signer-name</code> in <code>corim-meta</code>.
+If both <code>nbf</code> in the <code>CWT-Claims</code> and <code>not-before</code> in the <code>signature-validity</code> of <code>corim-meta</code> are present, they MUST represent the same time.
+Likewise, if both <code>exp</code> and <code>not-after</code> are present, they MUST represent the same time.
+A time that is present on only one side is not a mismatch.<a href="#section-4.2.2.1-12" class="pilcrow">¶</a></p>
 <p id="section-4.2.2.1-13">Additional data can be included in the COSE header map as per (<span><a href="https://rfc-editor.org/rfc/rfc9052#section-3" class="relref">Section 3</a> of [<a href="#STD96" class="cite xref">STD96</a>]</span>).<a href="#section-4.2.2.1-13" class="pilcrow">¶</a></p>
 </section>
 </div>
