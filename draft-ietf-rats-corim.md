@@ -2996,7 +2996,7 @@ FUNC init_staging_area(
     evs: evs,
     keys: keys,
     dm: dm,
-    dd: td,
+    td: td
 ) -> StagingArea {
     sa := StagingArea::NEW()
 
