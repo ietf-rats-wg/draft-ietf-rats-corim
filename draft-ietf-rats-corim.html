@@ -2242,7 +2242,8 @@ A time that is present on only one side is not a mismatch.<a href="#section-4.2.
             </h5>
 <p id="section-4.2.2.2-1">The CWT Claims (<span>[<a href="#RFC9597" class="cite xref">RFC9597</a>]</span>) map identifies the entity that created and signed the CoRIM.
 This ensures the consumer is able to identify credentials used to authenticate its signer.
-To avoid any possible ambiguity with the contents of the CoRIM tags, the CWT Claims map MUST NOT contain claims that have semantic overlap with the information contained in CoRIM tags.<a href="#section-4.2.2.2-1" class="pilcrow">¶</a></p>
+The CWT Claims map carries metadata about the CoRIM and its signer only.
+It MUST NOT carry Claims about an Attester.<a href="#section-4.2.2.2-1" class="pilcrow">¶</a></p>
 <p id="section-4.2.2.2-2">The following describes each child item of this group.<a href="#section-4.2.2.2-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4.2.2.2-3.1">
@@ -5622,10 +5623,11 @@ The Verifier is expected to have a trust anchor store.
 The way in which these trust anchors are provisioned in the Verifier is beyond the scope of this specification.
 If the CoRIM is signed, it should include at least one certificate (e.g., as part of the <code>x5chain</code> in the COSE header) that corresponds to the key pair used for signing.
 This certificate MUST have a valid certification path to one of the Verifier's trust anchors.<a href="#section-8.3.3.2-1" class="pilcrow">¶</a></p>
-<p id="section-8.3.3.2-2">If the CoRIM is signed by multiple authorities, at least the signature from the CoRIM creator MUST be verified before the CoRIM can be accepted for further processing by the Verifier.
+<p id="section-8.3.3.2-2">The Verifier MUST NOT derive Claims about an Attester from the CWT Claims map (<a href="#cwt-claims" class="auto internal xref">Section 4.2.2.2</a>) of a signed CoRIM.<a href="#section-8.3.3.2-2" class="pilcrow">¶</a></p>
+<p id="section-8.3.3.2-3">If the CoRIM is signed by multiple authorities, at least the signature from the CoRIM creator MUST be verified before the CoRIM can be accepted for further processing by the Verifier.
 A Verifier Appraisal Policy for Evidence may require more signatures to be verified before accepting the CoRIM.
 For each of these signers, it is expected that the corresponding trust anchors will be provisioned in the Verifier.
-The way in which these trust anchors are provisioned in the Verifier is beyond the scope of this specification.<a href="#section-8.3.3.2-2" class="pilcrow">¶</a></p>
+The way in which these trust anchors are provisioned in the Verifier is beyond the scope of this specification.<a href="#section-8.3.3.2-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="tags-extraction-and-validation">

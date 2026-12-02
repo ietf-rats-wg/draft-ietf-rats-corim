@@ -889,10 +889,9 @@ Table of Contents
 
    The CWT Claims ([RFC9597]) map identifies the entity that created and
    signed the CoRIM.  This ensures the consumer is able to identify
-   credentials used to authenticate its signer.  To avoid any possible
-   ambiguity with the contents of the CoRIM tags, the CWT Claims map
-   MUST NOT contain claims that have semantic overlap with the
-   information contained in CoRIM tags.
+   credentials used to authenticate its signer.  The CWT Claims map
+   carries metadata about the CoRIM and its signer only.  It MUST NOT
+   carry Claims about an Attester.
 
    The following describes each child item of this group.
 
@@ -3803,6 +3802,9 @@ Table of Contents
    that corresponds to the key pair used for signing.  This certificate
    MUST have a valid certification path to one of the Verifier's trust
    anchors.
+
+   The Verifier MUST NOT derive Claims about an Attester from the CWT
+   Claims map (Section 4.2.2.2) of a signed CoRIM.
 
    If the CoRIM is signed by multiple authorities, at least the
    signature from the CoRIM creator MUST be verified before the CoRIM
