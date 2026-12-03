@@ -3163,15 +3163,20 @@ The matching algorithm ensures that the `td` items queued for addition to the AC
 This matching algorithm is the plug-in for the parameter `item-condition` of `acs::MATCH` defined in {{algo-match-and-augment}}.
 
 ~~~ pseudocode
-FUNC ACS::MATCH(condition: Trust-Dependency-condition-ECT) -> bool {
-    FOREACH dm-item IN ACS.ECT(.cm==member):
-        IF condition.environment == dm-item.environment:
-            FOREACH trustee IN condition.trustees:
-                IF !trustee::MEMBEROF(dm-item.members):
-                    BREAK   # break inner loop, try another dm-item
-            RETURN TRUE
+FUNC acs::MATCH(condition: Trust-Dependency-condition-ECT) -> bool {
+    FOREACH ect IN acs:
+        IF TYPEOF(ect) == M-ECT:
+            IF ect.environment == condition.environment:
+                all-members := TRUE
+                FOREACH trustee IN condition.trustees:
+                    IF !trustee::MEMBEROF(ect.members):
+                        all-members = FALSE
+                        BREAK   // try the next M-ECT
+                IF all-members:
+                    RETURN TRUE
 
     RETURN FALSE
+}
 ~~~
 {: #algo-process-trust-dep title="Process Trust Dependency Algorithm"}
 
