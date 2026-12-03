@@ -6250,15 +6250,20 @@ This matching algorithm is the plug-in for the parameter <code>item-condition</c
 <figure id="figure-49">
                 <div class="lang-pseudocode sourcecode" id="section-8.3.4.3.5-3.1">
 <pre>
-FUNC ACS::MATCH(condition: Trust-Dependency-condition-ECT) -&gt; bool {
-    FOREACH dm-item IN ACS.ECT(.cm==member):
-        IF condition.environment == dm-item.environment:
-            FOREACH trustee IN condition.trustees:
-                IF !trustee::MEMBEROF(dm-item.members):
-                    BREAK   # break inner loop, try another dm-item
-            RETURN TRUE
+FUNC acs::MATCH(condition: Trust-Dependency-condition-ECT) -&gt; bool {
+    FOREACH ect IN acs:
+        IF TYPEOF(ect) == M-ECT:
+            IF ect.environment == condition.environment:
+                all-members := TRUE
+                FOREACH trustee IN condition.trustees:
+                    IF !trustee::MEMBEROF(ect.members):
+                        all-members = FALSE
+                        BREAK   // try the next M-ECT
+                IF all-members:
+                    RETURN TRUE
 
     RETURN FALSE
+}
 </pre>
 </div>
 <figcaption><a href="#figure-49" class="selfRef">Figure 49</a>:
