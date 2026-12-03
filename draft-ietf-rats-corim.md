@@ -2983,6 +2983,8 @@ The ACS is initialized with all the addition ECTs in the `ae` relation:
 
 ~~~ pseudocode
 FUNC init_acs(ae: ae) -> ACS {
+    acs := ACS::NEW()
+
     FOREACH item IN ae:
         acs::APPEND(item.addition)
 
@@ -2990,6 +2992,8 @@ FUNC init_acs(ae: ae) -> ACS {
 }
 ~~~
 {: #algo-init-acs title="ACS Initialization"}
+
+An `ae` relation contains at least one `ae-item` ({{fig-ae}}), so the initialized ACS is never empty.
 
 The staging area is loaded with `rv`, `ev`, `evs`, `keys`, `dm` and `td` relations, in that order.
 
