@@ -2953,17 +2953,17 @@ Prior to adding a trust dependency relation, Trust Dependency triples `trust-dep
 
 ~~~ pseudocode
 FUNC transform(
-    T: trust-dependcy-triple-record,
+    T: trust-dependency-triple-record,
     signer: [ + $crypto-key-type-choice ],
     profile: $profile-type-choice
-) -> trust-dependency-item
-    item := T-ECT::NEW()
+) -> td-item {
+    item := td-item::NEW()
 
     item.condition.environment = T.domain-id
-    item.condition.members = T.members
+    item.condition.trustees = T.trustees
 
     item.addition.environment = T.domain-id
-    item.addition.members = T.members
+    item.addition.trustees = T.trustees
     item.addition.authority = signer
 
     IF profile:
