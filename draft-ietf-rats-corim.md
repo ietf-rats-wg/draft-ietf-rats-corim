@@ -96,9 +96,14 @@ normative:
   RFC4648: base-n-encodings
 
 informative:
+  RFC6960: ocsp
   RFC7519: jwt
   RFC7942:
   RFC9334: rats-arch
+  RFC9781: uccs
+  I-D.fossati-rats-rare: rare
+  I-D.ietf-cbor-serialization: cbor-serialization
+  I-D.ietf-rats-coserv: coserv
   I-D.fdb-rats-psa-endorsements: psa-endorsements
   I-D.ydb-rats-cca-endorsements: cca-endorsements
   RFC9783: psa-token
@@ -755,7 +760,7 @@ The CoRIM signer authority is taken from the authenticated credential (e.g., OAU
 For example, this entity could be the sending peer in a secure channel.
 A CoRIM role entry expressing the origin of the unsigned CoRIM (i.e., the enveloping signed document or the origin endpoint of the secure channel) via the `manifest-signer` role MUST be added to `corim-entity-map`.
 If the authority cannot be expressed directly via the existing authority types, the receiver SHOULD establish a local authority in one of the supported authority formats (e.g., if an unsigned CoRIM is received over a secure channel where authentication is token- or password-based).
-If it is impossible to assert the authority of the origin, the Verifier's appraisal policy MAY assert the Verifier's authority as the CoRIM origin.
+If it is impossible to assert the Authority of the origin, the Verifier's Appraisal Policy MAY assert the Verifier's authority as the CoRIM origin.
 
 It is out of scope of this document to specify a method of delegating the signer role in the case that an unsigned CoRIM is conveyed through multiple secured links with different notions of authenticity without end-to-end integrity protection.
 
@@ -3053,13 +3058,14 @@ If a relation's processing rules do not state a pre-condition or a post-conditio
 `acs::APPEND` fails, leaving the ACS unchanged, if either the pre-condition or the post-condition does not hold.
 A failure of `acs::APPEND` MUST cause `match_and_augment` to terminate immediately, without processing any further relations or items: the appraisal that invoked it is thereby considered to have failed.
 
-#### Ordering of Relations
+#### Ordering of Relations {#sec-rel-ordering}
 
 The order in which items within relations are processed is important.
 Processing a relation may result in ACS modifications that affect the matching behavior of other relations.
 The Verifier MUST ensure that any relation including a matching condition is processed after any other relation that modifies or adds an ACS entry with an `environment` matching the condition.
 This can be achieved by sorting the relations before processing, repeating the processing of some relations after ACS modifications, or using other algorithms.
 The "match and augment" algorithm described in {{algo-match-and-augment}} assumes that relations have been topologically sorted prior to loading into the staging area ({{algo-init-sa}}).
+If no valid order exists, for example when two relations each have a condition that matches an addition made by the other, the Verifier MUST fail the appraisal instead of processing one of the relations first or leaving one of them unprocessed.
 
 #### Reference Values Corroboration and Augmentation (Phase 3) {#sec-proc-rv}
 
@@ -3728,29 +3734,191 @@ groups to use this information as they see fit".
 
 # Security and Privacy Considerations {#sec-sec}
 
-Evidence appraisal is at the core of any RATS protocol flow, mediating all interactions between Attesters and their Relying Parties.
-The Verifier is effectively part of the Attesters' and Relying Parties' trusted computing base (TCB).
-Any mistake in the appraisal procedure conducted by the Verifier could have security implications.
-For instance, it could lead to the subversion of an access control function, which creates a chance for privilege escalation.
+This section applies the Security and Privacy Considerations of {{Sections 11 and 12 of -rats-arch}} and {{Sections 8 and 9 of -rats-endorsements}} to CoRIM.
+Those sections apply to this document in full; the subsections below describe what they mean when the conceptual messages are CoRIMs and the Verifier is a CoRIM processor.
 
-Therefore, the Verifier's code and configuration, especially those of the CoRIM processor, are primary security assets that must be built and maintained as securely as possible.
+## Threat Model and Scope {#sec-sec-scope}
 
-The protection of the Verifier system should be considered throughout its entire lifecycle, from design to operation.
-This includes the following aspects:
+A CoRIM carries Reference Values, Endorsements and the keys and topology that a Verifier uses to appraise Evidence.
+Anything that a CoRIM asserts and that the Verifier accepts can make an Attester appear trustworthy.
+Therefore, the Verifier is a critical component in the Relying Party's trust decision chain: the CoRIMs it accepts determine which Claims are matched, added to the ACS, and ultimately trusted.
 
-- Minimizing implementation complexity (see also {{Section 6.1 of -rats-endorsements}});
-- Using memory-safe programming languages;
-- Using secure defaults;
-- Minimizing the attack surface by avoiding unnecessary features that could be exploited by attackers;
-- Applying the principle of least privilege to the system's users;
-- Minimizing the potential impact of security breaches by implementing separation of duties in both the software and operational architecture;
-- Conducting regular, automated audits and reviews of the system, such as ensuring that users' privileges are correctly configured and that any new code has been audited and approved by independent parties;
-- Failing securely in the event of errors to avoid compromising the security of the system.
+The following attackers are considered:
 
-It is critical that appraisal procedures are auditable and reproducible.
-The integrity of code and data during execution is an explicit objective, for example, ensuring that the appraisal functions are executed in an attestable trusted execution environment (TEE).
+* A network attacker who can read, modify, replay, drop or delay CoRIMs in transit.
+* An attacker who has obtained a CoRIM signing key.
+* A legitimate, authorized supplier that is buggy or malicious, and whose CoRIMs are signed correctly but are hostile or erroneous in content.
+* A malicious Attester, which controls the Evidence that CoRIM conditions are matched against.
 
-Please review the Security and Privacy Considerations in {{Sections 8 and 9 of -rats-endorsements}}; these considerations apply to this document as well.
+Protection of the Attester and of its attestation keys ({{Sections 12.1.1 and 12.1.2 of -rats-arch}}) and Epoch ID based freshness ({{Section 12.3 of -rats-arch}}) are not specific to CoRIM and are not discussed here.
+
+## Forged or Tampered CoRIMs {#sec-sec-forgery}
+
+The integrity and origin of a CoRIM are protected by its COSE signature ({{sec-corim-signed}}).
+The Verifier verifies signatures against the trust anchors in its trust anchor store, and discards a CoRIM that fails validation ({{sec-phase-1}}).
+The trust anchor store is the root of all CoRIM-based trust and needs the protection described in {{Section 12.4 of -rats-arch}}: it must be resistant to unauthorised insertion, deletion and modification.
+Adding a trust anchor for a supplier enables that supplier to assert any Reference Value, Endorsement and key binding that are not otherwise costrained by local authorization policy.
+
+An unsigned CoRIM that is conveyed over a secure channel or within a signed envelope takes its signer authority from the channel or envelope ({{sec-conveyed-signer}}); {{Sections 3 and 7 of -uccs}} describe the conditions for conveying unprotected Claims and the associated security considerations.
+The CoRIM protection is exactly the same as the protection of the channel: The CoRIM is not protected once it leaves the channel.
+Intermediaries between the origin and the Verifier (e.g., CoSERV aggregators, see {{Section 2 of -coserv}}) are trusted with its content, unless the channel is end-to-end.
+If the origin's authority cannot be established, the Appraisal Policy may assign the Verifier's own authority to the CoRIM.
+This gives the CoRIM the status of a locally configured input.
+Therefore, this should only be done for inputs that the Verifier Owner would have configured directly.
+
+## Compromise of a Signing Key {#sec-sec-key-compromise}
+
+If an attacker holds a signing key, they can issue CoRIMs that the Verifier will accept as authentic:
+
+* Forged Reference Values and Endorsements corroborate Evidence from compromised or counterfeit Attesters.
+* Forged Attest Key and Device Identity triples ({{sec-comid-triple-attest-key}}, {{sec-comid-triple-identity}}) bind attacker-chosen keys to an Environment.
+  A forged Attest Key makes Evidence signed with it verify.
+  A Device Identity key is a generic key bound to the attesting Environment, not only a key for Evidence, so a successful appraisal of the Attester also enables the forged key in any other protocol or flow that relies on the binding.
+* Forged domain membership and trust dependency triples ({{sec-comid-domains}}) misrepresent the composition of a composite Attester.
+
+The impact is limited by using separate keys per supplier and role, or even per CoRIM (for example, leaf keys certified by a stable trust anchor); by short validity periods ({{sec-common-validity}}); by local authorization policy that restricts which Authority may assert which Environments; and, for composite devices, by requiring that a trusted integrator activates tags through a CoTL ({{sec-phase-1}}).
+Verifiers need a way to learn that a signer or a tag has been revoked.
+This document requires that revoked CoRIMs are discarded, but does not define how revocation is conveyed.
+Deployments need an out-of-band mechanism, for example the revocation of the signing certificate (see {{Section 3.3 of -pkix-cert}} and {{-ocsp}}), or a dedicated API such as those in {{-rare}}.
+
+## Stripping Signatures from Multi-Signed CoRIMs {#sec-sec-multisig}
+
+A CoRIM signed by several authorities ({{sec-mult-sign}}) only requires that the creator's signature is verified.
+Further signatures are verified when Appraisal Policy requires them.
+Signatures in a COSE_Sign structure do not cover each other, so an attacker can remove any of them without invalidating the others.
+A CoRIM from which a signature has been stripped cannot be told from one that was never counter-signed.
+If a deployment relies on a counter-signature, for example one from an integrator or a certifier, its Appraisal Policy has to require that signature explicitly.
+
+When one authority signs with several algorithms, a Verifier that accepts any one valid signature is only as strong as the weakest algorithm it accepts.
+If a Verifier wants all algorithms to be enforced, it needs to state this in the Appraisal Policy.
+
+## Replayed, Stale and Rolled-back CoRIMs {#sec-sec-replay}
+
+A CoRIM is not bound to any appraisal session, so a validly signed CoRIM can be replayed at any time within the period in which a Verifier would accept it.
+CoRIMs are not freshness-protected in the sense of {{Section 10 of -rats-arch}}: the only protection is the validity period ({{sec-common-validity}}), the tag version ({{sec-tag-version}}) and the `replaces` relation ({{sec-comid-linked-tag}}), all of which depend on the Verifier having an accurate clock and an up-to-date view of the CoRIMs that exist.
+
+The most significant consequence is rollback.
+A CoRIM that lists Reference Values for a firmware version known to be vulnerable remains valid until it expires, and an attacker who can serve it, or who can keep a Verifier from learning about its replacement, can make vulnerable Attesters appraise as trustworthy.
+Verifiers can mitigate this by keeping the highest `tag-version` seen for each `tag-id` and rejecting lower ones, by relying on `min-svn` conditions ({{sec-comid-svn}}), and by choosing validity periods in line with how quickly a Reference Value is expected to be withdrawn.
+Signers should choose validity periods that are no longer than the period for which they are prepared to publish revocations or replacements.
+
+## Locators and Dependent CoRIMs {#sec-sec-locators}
+
+The `corim-locator-map` ({{sec-corim-locator-map}}) is advisory: it tells a Verifier where related CoRIMs may be found.
+A fetched resource is no more trustworthy than any other input, so it should undergo the same validation as a CoRIM received by other means ({{sec-phase-1}}), and a `thumbprint`, when present, only checks that the fetched bytes are the ones that the referring CoRIM expected.
+A locator without a `thumbprint` leaves the fetched content unauthenticated by the referring CoRIM, and relies on its own signature alone.
+
+Fetching a URL named by a CoRIM lets the CoRIM author cause the Verifier to make network requests to destinations chosen by the author, including addresses that are reachable only from inside the Verifier's network (server-side request forgery), and to fetch resources whose size is not known in advance.
+Verifiers that fetch locators should restrict the destinations and schemes they follow, bound the size and time of fetches, and use a secure transport, which also protects the privacy of the request ({{sec-priv-retrieval}}).
+
+## Mixing of Claims from Different Authorities in the ACS {#sec-sec-acs-authority}
+
+The ACS combines Claims from several authorities: the Attester, one or more Reference Value Providers, and one or more Endorsers.
+A CoRIM from one Authority can therefore affect appraisal outcomes beyond the Environments that Authority is expected to speak for.
+Both matching and merging take Authority into account (see {{sec-compare-authority}}), but a condition only constrains Authority when it carries one.
+In the transformations described in {{sec-input-trans}}, only the conditions of Attest Key, Device Identity and conditional endorsement series triples can carry an Authority, taken from `authorized-by` when present.
+The conditions of Reference Value, Endorsed Value and conditional endorsement triples carry no Authority information, so they can be satisfied by a matching ACS entry asserted by any Authority.
+Suppliers that want an Endorsement to depend only on Claims from a specific Authority cannot express this for those triples.
+
+A second source of confusion is identifier collision.
+Although tag and Environment identifiers are required to be Collision-Resistant Names, nothing prevents a supplier from choosing an identifier that another supplier uses.
+Since Environments are matched by value rather than owner, Claims asserted by one authority about an Environment can be satisfied by, and can satisfy, those of another.
+The main defence in this case is provided by local authorization policies that determine which Authority is trusted for which Environments.
+
+## Conditions Scope {#sec-sec-broad-conditions}
+
+Matching is performed by Attribute Path Containment ({{sec-compare-environment}}).
+Attributes that are present in the ACS-ECT but not in the C-ECT are ignored.
+Therefore, a condition that uses fewer attributes can match more Environments than one that uses more.
+Range and set matchers ({{sec-comid-matchers}}) and unbounded ranges widen this further.
+A condition can therefore match many more Environments than its author intended.
+For example, an Endorsement conditioned only on a `class` vendor applies to every product of that vendor.
+Authors are responsible for the precision of their conditions, and Appraisal Policy should treat conditions that are unusually broad as a signal worth reviewing.
+
+## Relation Ordering and Graph Structure {#sec-sec-ordering}
+
+Relations that include a matching condition have to be processed after the relations whose additions they depend on ({{sec-rel-ordering}}).
+If no valid order exists, the appraisal fails ({{sec-rel-ordering}}).
+Processing one of the relations first, or leaving one of them unprocessed, would make the outcome depend on the input order chosen by the CoRIM author.
+
+Domain membership and trust dependency graphs are required to be acyclic, and the corresponding `acs::APPEND` post-conditions reject additions that would create a cycle ({{sec-proc-dm}}, {{sec-proc-td}}).
+A CoRIM author can still make processing expensive without creating a cycle: processing of `dm` relations repeats until no further additions are made, and, when the entries are not topologically sorted, may need up to as many iterations as there are entries.
+Sorting the relations before processing, as {{sec-rel-ordering}} describes, avoids this and is therefore also a defence against hostile input.
+
+## Resource Exhaustion and Appraisal Failure {#sec-sec-dos}
+
+A CoRIM processor handles inputs from many suppliers, some of which it can only partly trust.
+This document defines no limits on the number of tags in a CoRIM, the number or size of triples, the depth of Environment or domain graphs, the number of ECTs in the staging area or the ACS, or the size of sets, ranges and arrays.
+Matching compares each condition against the ACS, so the cost of appraisal grows with the product of the sizes of the staging area and of the ACS.
+A processor should enforce implementation-defined limits on these quantities and on elapsed time, and treat exceeding a limit as an appraisal failure.
+
+A failed `acs::APPEND` terminates the appraisal ({{sec-match-and-augment}}).
+This is the safe default, but it also means that a single hostile or erroneous CoRIM from an authorized source can prevent the appraisal of every Attester that would select it.
+Verifiers can limit the blast radius by selecting CoRIMs specifically for the Evidence being appraised ({{sec-phase-1}}).
+Whenever possible, Verifier Owners should isolate the processing of inputs from different suppliers in their Appraisal Policies.
+
+## Differences in Encoding and Decoding {#sec-sec-encoding}
+
+Conditions are compared with Evidence and with other ECTs using binary comparison of the encoded values.
+While the comparison of measurement values requires deterministic encoding of both sides ({{sec-match-one-codepoint}}), the conversion is only recommended for Environments and element identifiers ({{sec-compare-environment}}).
+If the conversion is not performed, a condition and an ACS entry that denote the same value but are encoded differently will not match.
+This results in a false mismatch, which usually fails safe, but it also lets an attacker evade a condition intended to detect a specific value, such as one that identifies an undesired state.
+A Verifier can detect such variation by performing serialization checking, which rejects well-formed input that is not encoded according to deterministic serialization ({{Sections 5 and G of -cbor-serialization}}).
+
+The permissive parts of the CDDL, such as extension sockets and maps with unconstrained entries, allow some encodings that decoders handle differently.
+If decoders disagree on duplicate map keys, malformed or invalid input, or unknown entries, they can interpret the same CoRIM differently.
+This means that a signer, validating tool, or Verifier might see different content.
+Implementations should follow the security considerations of {{Section 10 of -cbor}} and {{Section 9 of -cbor-serialization}}, reject CoRIMs with duplicate map keys, and apply the same validation to every code path that consumes a CoRIM.
+
+## Profiles and Extensions {#sec-sec-profiles}
+
+Profiles define the semantics of CoRIM extension points, including comparison algorithms ({{sec-compare-profile}}) and mappings from Evidence to the ACS.
+A profile's code runs inside the CoRIM processor, so it is a critical component of the Verifier and needs the same review and hardening as the rest.
+Any CoRIM that refers to a profile not implemented by the Verifier is discarded to prevent appraisal with incorrect semantics.
+Profile authors must specify how each additional entry is compared and canonicalized, and what assertions are permitted.
+Under-specified comparisons are a source of the problems described in {{sec-sec-encoding}} and {{sec-sec-broad-conditions}}.
+
+## Implementation and Operation of the Verifier {#sec-sec-verifier}
+
+The Verifier's code and configuration, in particular those of the CoRIM processor, are primary security assets.
+General practices apply: memory-safe languages, secure defaults, a minimal attack surface, least privilege, separation of duties, independent review and failing securely (see also {{Section 7.1 of -rats-endorsements}} on the benefit of reducing format complexity).
+CoRIM parsing is the most exposed part of the Verifier, because the input comes from outside the Verifier's control, and deserves particular attention.
+Appraisal procedures should be auditable and reproducible, and executing them in an attestable TEE gives assurance of integrity during execution.
+The consequences for retention of data are discussed in {{sec-priv-retention}}.
+
+## Privacy Considerations {#sec-priv}
+
+The privacy considerations of {{Section 11 of -rats-arch}} and {{Section 9 of -rats-endorsements}} apply.
+The subsections below point out where CoRIM content and processing raise them.
+
+### Identifying Information in CoRIMs {#sec-priv-ids}
+
+CoRIMs can identify individual devices and, through them, their owners or users.
+Instance identifiers ({{sec-comid-instance}}), the `ueid`, `uuid`, `serial-number`, `mac-addr` and `ip-addr` measurement values, key identifiers and thumbprints ({{sec-crypto-keys}}) are stable, and are often unique per device or per owner.
+An Endorsement or Reference Value about a large number of devices is a catalogue of them.
+Such CoRIMs need confidentiality protection when they are conveyed and stored, as {{Section 9 of -rats-endorsements}} requires for Endorsements.
+Entity names, email addresses and URIs in `corim-entity-map` and `comid-entity-map` identify the people and organizations that produce CoRIMs.
+
+Whenever possible, suppliers should avoid putting per-device identifiers into a CoRIM that is distributed to many parties.
+An identifier shared by a group of Attesters hides each of them in an anonymity set, whose protection is only as large as the group: a group identifier that is used by few devices, or that is combined with an instance identifier, identifies a device.
+
+### Information Leakage through CoRIM Retrieval {#sec-priv-retrieval}
+
+When a Verifier requests CoRIMs for the Evidence it is appraising, or fetches a locator ({{sec-corim-locator-map}}), the supplier and any on-path observer learn which Attester types, and potentially which Attesters, are being appraised, when, and by whom.
+This is particularly visible when the request is keyed by an instance identifier.
+Verifiers can reduce the exposure by retrieving CoRIMs in bulk and independently of an individual appraisal, by caching, by using a protected transport, and by retrieving by class and not by instance.
+
+### Disclosure of Reference Values and Vulnerability Information {#sec-priv-rv}
+
+As noted in {{Section 11 of -rats-arch}}, Reference Values, Endorsements and Appraisal Policy give an attacker insight into defences.
+In CoRIMs this includes Endorsements that are conditional on specific states.
+A supplier should consider the audience of a CoRIM before distributing it, and a Verifier Owner should treat the CoRIMs and policy it holds as sensitive.
+
+### Retention in the ACS and Audit Records {#sec-priv-retention}
+
+The ACS associates Evidence with the Endorsements and Reference Values that were applied to it, so it records what was learned about the Attester together with who vouched for it.
+Auditable and reproducible appraisal, as recommended in {{sec-sec-verifier}}, tends to retain this data in logs and records, which conflicts with data minimization.
+Deployments should decide what has to be retained, minimize it, protect it as strongly as the Evidence and Attestation Results it was derived from, and remove it when it is no longer needed.
 
 # IANA Considerations {#sec-iana-cons}
 
