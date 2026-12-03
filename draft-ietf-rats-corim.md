@@ -2071,6 +2071,9 @@ FUNC name(param: type, ...) -> return-type {
 }
 ~~~
 
+Functions can be overloaded: several functions can have the same name if their parameter types differ.
+For example, each `transform` function in {{sec-input-trans}} takes a different type of triple record.
+
 A RETURN statement exits the enclosing function and yields the specified value to the caller:
 
 ~~~ pseudocode
