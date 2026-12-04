@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-01T15:34:55.792019+00:00",
+  "timestamp": "2026-12-04T00:46:29.602206+00:00",
   "repo": "ietf-rats-wg/draft-ietf-rats-corim",
   "labels": [
     {
@@ -15704,7 +15704,7 @@
       "id": "I_kwDOH6-tI88AAAABQgs4cQ",
       "title": "C-04 \u2014 Conditional Endorsement Series: order matters and order does not matter",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/642",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -15714,8 +15714,8 @@
       ],
       "body": "- **Location:** [L1483](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L1483), [L1515-1517](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L1515-L1517)\n\nWithin nine lines the section says:\n\n- [L1483](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L1483): *\"As soon as the condition value is matched the remaining conditions can be ignored.\"*\n- [L1515](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L1515): *\"Series entries are ordered such that the most precise match is evaluated first and least precise match is evaluated last.\"*\n- [L1517](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L1517): *\"These restrictions ensure that **evaluation order does not change the meaning of the triple** during the appraisal process.\"*\n\nFirst-match-wins plus an author-controlled ordering means evaluation order *does* determine the result. Additionally, \"most precise\" is never defined, so the ordering requirement is not checkable (see [N-04](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/669)).\n\n**Fix:** State plainly that evaluation is first-match-wins in encoded array order, that the author is responsible for the ordering, and delete the claim that order is insignificant.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-09T18:01:50Z",
-      "updatedAt": "2026-10-21T16:57:41Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-02T16:06:10Z",
+      "closedAt": "2026-12-02T16:06:09Z",
       "comments": [
         {
           "author": "steven-bellock",
@@ -15809,7 +15809,7 @@
       ],
       "body": "- **Location:** [L2894-2904](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2894-L2904) vs. [`cddl/intrep-evs.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/intrep-evs.cddl), [L2960-2976](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2960-L2976)\n\n`evs-item = { series: [ + series-item ] }` \u2014 there is no `item.condition` and no `item.addition`. Yet `algo-match-and-augment` iterates every relation in the staging area (which includes `evs`, per `stagingarea.cddl`) and unconditionally evaluates `acs::MATCH(item.condition)` and `acs::APPEND(item.addition)`.\n\n{{sec-proc-evs-rel}} then defines a **second function with the same name** `match_and_augment` ([L2960](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2960)) for the `evs` case, so the document contains two different definitions of one identifier and no rule for which applies when.\n\n**Fix:** Rename the series variant (e.g. `series_match_and_augment`) and have the generic algorithm dispatch on relation type rather than assuming a uniform `condition`/`addition` shape.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-09T18:08:47Z",
-      "updatedAt": "2026-10-07T15:05:44Z",
+      "updatedAt": "2026-12-02T16:25:31Z",
       "closedAt": null,
       "comments": []
     },
@@ -16046,11 +16046,11 @@
       "id": "I_kwDOH6-tI88AAAABQg5FMA",
       "title": "D-01 \u2014 `stagingarea.cddl` references an undefined rule `dd`",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/657",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -16058,8 +16058,8 @@
       ],
       "body": "- **Location:** [`cddl/stagingarea.cddl:7`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/stagingarea.cddl?plain=1#L7); rendered at [L2496](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2496) as `{{fig-sa}}` ([L2499](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2499))\n\n```cddl\nStagingArea = [\n  ? rv,\n  ? ev,\n  ? evs,\n  ? keys,\n  ? dm,\n  ? dd,          ; <-- no such rule\n]\n```\n\nThe trust-dependency relation is defined as `td` in [`cddl/intrep-trust-dep.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/intrep-trust-dep.cddl) (`td = [ + td-item ]`). No rule named `dd` exists anywhere in `cddl/`. The build does not catch this: `check-intrep-acs` uses `start = ACS` and `check-intrep-rel` uses `start = ae-item / rv-item / ...` ([`cddl/intrep-acs-start.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/intrep-acs-start.cddl), [`cddl/intrep-rel-start.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/intrep-rel-start.cddl)), so `StagingArea` is unreachable from either entry point and is never validated.\n\nThe same typo is mirrored in `algo-init-sa` (see [P-01](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/697)).\n\n**Fix:** Change `? dd,` to `? td,`. Consider adding a start rule that reaches `StagingArea` so the build catches this class of error.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-09T18:22:15Z",
-      "updatedAt": "2026-10-12T19:19:02Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-02T22:51:53Z",
+      "closedAt": "2026-12-02T22:51:53Z",
       "comments": []
     },
     {
@@ -16264,7 +16264,7 @@
       "id": "I_kwDOH6-tI88AAAABQg-kIg",
       "title": "N-01 \u2014 `MUST` binary-compare but only `SHOULD` normalise: guaranteed non-interoperability",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/667",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -16276,8 +16276,8 @@
       ],
       "body": "- **Location:** [L3081-3082](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L3081-L3082), [L3113-3114](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L3113-L3114); contrast [L3097](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L3097)\n\n{{sec-compare-environment}}:\n\n> The processor **MUST** compare each attribute which is present in the C-ECT's `environment` with the corresponding attribute in the ACS-ECT's `environment` using **binary comparison**. Before performing the binary comparison, the processor **SHOULD** convert the attributes in both `environment`s into a form that meets the CBOR core deterministic encoding requirements ...\n\nA processor that legitimately exercises the `SHOULD` will byte-compare two non-deterministically-encoded but semantically identical environments and report a non-match. Two conformant implementations can therefore reach opposite appraisal results on the same inputs. The identical pattern appears at [L3113-3114](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L3113-L3114) for `element-id`.\n\n{{sec-compare-authority}} [L3097](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L3097) gets this right with a `MUST`: *\"the processor MUST treat them as equal if their deterministic CBOR encoding is binary equal.\"*\n\n**Fix:** Change both `SHOULD`s to `MUST`, matching [L3097](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L3097).\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-09T18:32:15Z",
-      "updatedAt": "2026-10-07T15:06:13Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-02T15:49:16Z",
+      "closedAt": "2026-12-02T15:49:16Z",
       "comments": []
     },
     {
@@ -16285,7 +16285,7 @@
       "id": "I_kwDOH6-tI88AAAABQg_HgQ",
       "title": "N-03 \u2014 \"MUST NOT contain claims that have semantic overlap\" is unimplementable",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/668",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -16295,8 +16295,8 @@
       ],
       "body": "- **Location:** [L601](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L601)\n\n> To avoid any possible ambiguity with the contents of the CoRIM tags, the CWT Claims map MUST NOT contain claims that have semantic overlap with the information contained in CoRIM tags.\n\n\"Semantic overlap\" is undefined, and `cwt-claims` ends with `* int => any`, so the set of claims a Verifier might encounter is open-ended. No validator can decide this predicate.\n\n**Fix:** Replace with an enumerated prohibition (e.g. a list of CWT claim keys that MUST NOT appear), or downgrade to a `SHOULD NOT` with explanatory guidance.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-09T18:33:10Z",
-      "updatedAt": "2026-10-21T16:57:49Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-02T16:23:02Z",
+      "closedAt": "2026-12-02T16:23:02Z",
       "comments": [
         {
           "author": "steven-bellock",
@@ -16312,7 +16312,7 @@
       "id": "I_kwDOH6-tI88AAAABQg_gLA",
       "title": "N-04 \u2014 \"Most precise match\" ordering requirement is undefined",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/669",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -16322,8 +16322,8 @@
       ],
       "body": "- **Location:** [L1515](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L1515)\n\n> Series entries are ordered such that the most precise match is evaluated first and least precise match is evaluated last.\n\n\"Precise\" is never defined for measurement conditions. Given that all series conditions MUST use the same measurement types ([L1513](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L1513)), it is not obvious that any precision ordering exists. Combined with [C-04](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/642), neither an author nor a Verifier can act on this.\n\n**Fix:** Define a precision ordering, or delete the requirement and rely on encoded order plus first-match-wins.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-09T18:33:49Z",
-      "updatedAt": "2026-10-21T16:57:42Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-02T16:06:11Z",
+      "closedAt": "2026-12-02T16:06:11Z",
       "comments": [
         {
           "author": "steven-bellock",
@@ -16395,7 +16395,7 @@
       "id": "I_kwDOH6-tI88AAAABQhAujQ",
       "title": "N-07 \u2014 \"MUST match `signature-validity`\" is undefined when one side's optional field is absent",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/672",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -16405,8 +16405,8 @@
       ],
       "body": "- **Location:** [L593](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L593); [`cddl/cwt-claims.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/cwt-claims.cddl), [`cddl/validity-map.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/validity-map.cddl)\n\n> ... the `nbf` and `exp` values in the `CWT-Claims` MUST match the `signature-validity` in `corim-meta`.\n\n`cwt-claims` declares `? exp` and `? nbf`; `validity-map` declares `? not-before` and a mandatory `not-after`; and `signature-validity` is itself optional in `corim-meta-map`. The requirement does not say whether a present `not-before` with an absent `nbf` is a violation, nor whether \"match\" means numeric equality across `int`/`float` encodings.\n\n**Fix:** Enumerate the pairings and state the outcome for each present/absent combination.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-09T18:35:49Z",
-      "updatedAt": "2026-10-21T16:57:47Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-02T16:13:22Z",
+      "closedAt": "2026-12-02T16:13:22Z",
       "comments": [
         {
           "author": "steven-bellock",
@@ -16858,11 +16858,11 @@
       "id": "I_kwDOH6-tI88AAAABQ4yvBg",
       "title": "P-01 \u2014 `algo-init-sa` has a parameter named `dd` but a body that references `td`",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/697",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -16870,8 +16870,8 @@
       ],
       "body": "- **Location:** [L2861-2881](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2861-L2881)\n\n```pseudocode\nFUNC init_staging_area(\n    rv: rv, ev: ev, evs: evs, keys: keys, dm: dm,\n    dd: td,                       // parameter is named dd\n) -> StagingArea {\n    ...\n    IF td:   sa::APPEND(td)       // but the body uses td\n```\n\n`td` is a *type* name here, not a bound variable; the parameter `dd` is never used. Same root cause as [D-01](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/657).\n\n**Fix:** Rename the parameter to `td`.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:35:40Z",
-      "updatedAt": "2026-10-12T19:19:13Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-02T22:51:53Z",
+      "closedAt": "2026-12-02T22:51:53Z",
       "comments": []
     },
     {
@@ -16879,11 +16879,11 @@
       "id": "I_kwDOH6-tI88AAAABQ4zGxg",
       "title": "P-02 \u2014 `algo-trust-dependency-transform` has at least five defects",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/698",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -16891,8 +16891,8 @@
       ],
       "body": "- **Location:** [L2819-2839](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2819-L2839)\n\n```pseudocode\nFUNC transform(\n    T: trust-dependcy-triple-record,        // (1) typo: \"dependcy\"\n    signer: [ + $crypto-key-type-choice ],\n    profile: $profile-type-choice\n) -> trust-dependency-item                  // (2) no such type; and (3) missing \"{\"\n    item := T-ECT::NEW()                    // (4) should be td-item::NEW()\n\n    item.condition.environment = T.domain-id\n    item.condition.members = T.members      // (5) trust-dependency-triple-record\n    item.addition.environment = T.domain-id //     has no \"members\"; it has \"trustees\"\n    item.addition.members = T.members       //     and T-ECT has \"trustees\", not \"members\"\n    ...\n}\n```\n\n1. `trust-dependcy-triple-record` \u2014 misspelled type name.\n2. `trust-dependency-item` \u2014 the CDDL rule is `td-item` ([`cddl/intrep-trust-dep-item.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/intrep-trust-dep-item.cddl)).\n3. The opening `{` is missing while a closing `}` is present; every other `FUNC` in the document has both.\n4. `T-ECT::NEW()` constructs a single ECT, but the function assigns to `item.condition` and `item.addition` and returns a condition/addition pair.\n5. `T.members` does not exist \u2014 `trust-dependency-triple-record = [ domain-id, trustees ]`. Likewise `Trust-Dependency-condition-ECT` and `-addition-ECT` declare `trustees`, not `members`. Four occurrences.\n\n**Fix:** Rewrite the function, modelled on `algo-domain-member-transform`, substituting `trustees` throughout.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:36:26Z",
-      "updatedAt": "2026-10-07T15:17:16Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T04:26:11Z",
+      "closedAt": "2026-12-03T04:26:10Z",
       "comments": []
     },
     {
@@ -16904,7 +16904,7 @@
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -16912,7 +16912,7 @@
       ],
       "body": "- **Location:** [L2708-2738](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2708-L2738); [`cddl/conditional-endorsement-series-triple-record.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/conditional-endorsement-series-triple-record.cddl), [`cddl/conditional-series-record.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/conditional-series-record.cddl), [`cddl/intrep-evs.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/intrep-evs.cddl)\n\n```pseudocode\nsitem.condition.environment = T.condition.environment   // (1)\nems1 = mms_to_ems(T.condition.claims-list)              // (1)(3)(4)\nsitem.condition.element-list = ems1                     // (2)\nems2 := mms_to_ems(csr.condition)\nsitem.condition.element-list::APPEND(ems2)\nIF T.condition.authorized-by:                           // (1)\n    ...\nELIF csr.series.condition.authorized-by:                // (5)\n...\nevsitem[INDEXOF(sitem)] = sitem                         // (6)\n```\n\n1. `T.condition` does not exist. The CDDL member is **`common-condition`**. Five occurrences.\n2. `series-item.condition` and `series-item.addition` are **arrays** (`[ + Endorsement-condition-ECT ]` / `[ + Endorsement-addition-ECT ]`), not single ECTs, so `sitem.condition.environment` and `sitem.addition.*` are type errors throughout the function.\n3. `claims-list` is `[ * measurement-map ]` (possibly empty) but `mms_to_ems` is declared `(mms: [ + measurement-map ]) -> [ + element-map ]` \u2014 non-empty. The empty case is a type error.\n4. `ems1 =` and `ems3 =` use the update operator where the document's own notation ({{sec-pseudocode-notation}} [L1934-1944](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L1934-L1944)) requires `:=` for introduction. `ems2 :=` on the adjacent line is correct, so this is inconsistent within one function.\n5. `csr.series.condition.authorized-by` \u2014 `csr` is already an element of `T.series`, so `csr.series` is wrong; and `csr.condition` is `[ + measurement-map ]`, a list, so `.authorized-by` is not addressable on it.\n6. `evsitem[INDEXOF(sitem)] = sitem` \u2014 `evs-item = { series: [ + series-item ] }`, so this should be `evsitem.series::APPEND(sitem)`. `INDEXOF(x)` is defined ({{tbl-pseudocode-ops}}) as *\"Return the position of x within its enclosing sequence\"*, and `sitem` is not yet in any sequence.\n\n**Fix:** Rewrite the function against the actual CDDL.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:37:16Z",
-      "updatedAt": "2026-10-07T15:17:18Z",
+      "updatedAt": "2026-12-02T16:24:58Z",
       "closedAt": null,
       "comments": []
     },
@@ -16921,11 +16921,11 @@
       "id": "I_kwDOH6-tI88AAAABQ4zzCw",
       "title": "P-04 \u2014 `algo-process-trust-dep` returns TRUE when a trustee is *not* a member",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/700",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -16933,8 +16933,8 @@
       ],
       "body": "- **Location:** [L3025-3035](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L3025-L3035)\n\n```pseudocode\nFUNC ACS::MATCH(condition: Trust-Dependency-condition-ECT) -> bool {\n    FOREACH dm-item IN ACS.ECT(.cm==member):\n        IF condition.environment == dm-item.environment:\n            FOREACH trustee IN condition.trustees:\n                IF !trustee::MEMBEROF(dm-item.members):\n                    BREAK   # break inner loop, try another dm-item\n            RETURN TRUE\n\n    RETURN FALSE\n```\n\n`BREAK` exits the inner `FOREACH` and control falls straight through to `RETURN TRUE`. The function therefore returns TRUE **whenever the environment matches**, regardless of whether any trustee is a domain member \u2014 inverting the check the section exists to perform. The comment (*\"try another dm-item\"*) describes behaviour the code does not have.\n\nAdditional defects in the same block:\n\n- `ACS.ECT(.cm==member)` \u2014 `cm` is not an attribute (`cmtype` is), and `member` is not a `cm-type` value (`reference-values` / `endorsements` / `evidence` are). The notation is undefined.\n- The closing `}` is missing.\n- `#` is used for a comment, but {{sec-pseudocode-notation}} [L1893](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L1893) defines `//`.\n- The function is named `ACS::MATCH` here and `acs::MATCH` in {{tbl-pseudocode-ops}}/{{algo-match-and-augment}}.\n\n**Fix:** Restructure so that failure sets a flag / `CONTINUE`s the outer loop, correct the ECT selector, close the block, and use `//`.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:37:56Z",
-      "updatedAt": "2026-10-07T15:17:20Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T04:20:43Z",
+      "closedAt": "2026-12-03T04:20:43Z",
       "comments": []
     },
     {
@@ -16942,11 +16942,11 @@
       "id": "I_kwDOH6-tI88AAAABQ40GoA",
       "title": "P-05 \u2014 Three transform algorithms never set the mandatory `authority` on their condition ECTs",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/701",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -16954,8 +16954,8 @@
       ],
       "body": "- **Location:** [L2792-2810](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2792-L2810), [L2747-2781](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2747-L2781), [L2819-2839](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2819-L2839); [`cddl/intrep-ect-domain-condition.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/intrep-ect-domain-condition.cddl), [`cddl/intrep-ect-trust-dep-condition.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/intrep-ect-trust-dep-condition.cddl), [`cddl/intrep-ect-key-condition.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/intrep-ect-key-condition.cddl)\n\nAll three condition ECTs declare `authority: [ + $crypto-key-type-choice ]` as **mandatory**. The transformations set only `item.addition.authority`; `item.condition.authority` is set in `algo-key-transform` merely as a conditional (`IF T.conditions.authorized-by:`). The objects produced therefore do not validate against their own declared types.\n\n**Fix:** Either set `condition.authority` in each transform, or make `authority` optional in the three condition ECTs (which is what `Reference-Value-condition-ECT` and `Endorsement-condition-ECT` already do).\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:38:35Z",
-      "updatedAt": "2026-10-07T15:17:21Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T04:38:45Z",
+      "closedAt": "2026-12-03T04:38:45Z",
       "comments": []
     },
     {
@@ -16963,11 +16963,11 @@
       "id": "I_kwDOH6-tI88AAAABQ40WaA",
       "title": "P-06 \u2014 `algo-init-acs` uses an undeclared variable",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/702",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -16975,8 +16975,8 @@
       ],
       "body": "- **Location:** [L2849-2856](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2849-L2856)\n\n```pseudocode\nFUNC init_acs(ae: ae) -> ACS {\n    FOREACH item IN ae:\n        acs::APPEND(item.addition)      // acs is never introduced\n    RETURN acs\n}\n```\n\n`acs` is never bound with `:=`, unlike every other algorithm in the document (`item := rv-item::NEW()`, `sa := StagingArea::NEW()`, \u2026). Additionally, `ACS = [ + ECT ]` is non-empty by construction, so the function's declared return type is unsatisfiable when `ae` is empty.\n\n**Fix:** Add `acs := ACS::NEW()` and state what happens when there is no Evidence.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:39:03Z",
-      "updatedAt": "2026-10-07T15:17:22Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T04:35:59Z",
+      "closedAt": "2026-12-03T04:35:59Z",
       "comments": []
     },
     {
@@ -16988,7 +16988,7 @@
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -16996,7 +16996,7 @@
       ],
       "body": "- **Location:** [L2969-2976](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2969-L2976)\n\n```pseudocode\nFUNC SERIES-MATCH(acs: ACS, series: SERIES)\n    -> Endorsement-addition-ECT {\n    FOREACH sitem IN series:\n        IF acs::MATCH(sitem.condition):\n            RETURN sitem.addition\n}\n```\n\n1. `SERIES` is not a defined type. The CDDL has `series: [ + series-item ]` as a member of `evs-item`; there is no named `SERIES` rule.\n2. `sitem.addition` is `[ + Endorsement-addition-ECT ]` (an array), but the declared return type is a single `Endorsement-addition-ECT`.\n3. There is no `RETURN` on the no-match path, yet the caller tests `IF ser-add = SERIES-MATCH(...)`.\n4. That caller uses `=` (the update operator) where `:=` is required, and `ser-add` is never introduced.\n\n**Fix:** Name the series type, return the array (or a nullable single ECT with an explicit `RETURN` on fall-through), and use `:=`.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:39:30Z",
-      "updatedAt": "2026-10-07T15:17:24Z",
+      "updatedAt": "2026-12-02T16:25:30Z",
       "closedAt": null,
       "comments": []
     },
@@ -17005,7 +17005,7 @@
       "id": "I_kwDOH6-tI88AAAABQ40xSA",
       "title": "P-08 \u2014 `algo-match-and-augment` has no failure path and inconsistent indentation",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/704",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
@@ -17017,20 +17017,28 @@
       ],
       "body": "- **Location:** [L2894-2904](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2894-L2904)\n- **Prior art:** PARTIAL \u2014 [#604](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/604) debates whether `CHECK()` is needed at all; it does not note the missing failure path or the indentation defect.\n\n```pseudocode\nIF acs::MATCH(item.condition):\n    IF acs::CHECK(item.addition):\n            acs::APPEND(item.addition)      // over-indented by 8, not 4\n```\n\nThere is no `ELSE` branch, so the document never says what happens when `acs::CHECK` fails \u2014 silently dropped? logged? fatal? [L2911](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2911) (*\"The addition could result in inconsistent ACS. Additional ACS consistency checking might be needed.\"*) leaves this open with no normative language.\n\n**Fix:** Normalise indentation and specify `CHECK`-failure behaviour.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:39:59Z",
-      "updatedAt": "2026-10-07T15:17:25Z",
-      "closedAt": null,
-      "comments": []
+      "updatedAt": "2026-12-02T16:26:08Z",
+      "closedAt": "2026-12-02T16:26:08Z",
+      "comments": [
+        {
+          "author": "steven-bellock",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Fixed by #637. `acs::CHECK` became the pre- and post-conditions of `acs::APPEND`, `match_and_augment` now FAILs when the append fails, the indentation is consistent, and the text says that a failed append ends the appraisal.\n",
+          "createdAt": "2026-12-02T16:26:07Z",
+          "updatedAt": "2026-12-02T16:26:07Z"
+        }
+      ]
     },
     {
       "number": 705,
       "id": "I_kwDOH6-tI88AAAABQ41I7w",
       "title": "P-09 \u2014 `algo-key-transform` dereferences an optional member without guarding it",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/705",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -17038,8 +17046,8 @@
       ],
       "body": "- **Location:** [L2766](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2766), [L2770](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2770); [`cddl/identity-triple-record.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/identity-triple-record.cddl)\n\n```pseudocode\nIF T.conditions.mkey:\nIF T.conditions.authorized-by:\n```\n\n`conditions` is itself optional (`? conditions: non-empty<{...}>`). When it is absent, `T.conditions.mkey` dereferences a missing member. Every other algorithm guards optionals explicitly (`IF profile:`, `IF mm.mkey:`).\n\n**Fix:** Guard with `IF T.conditions AND T.conditions.mkey:` or an outer `IF T.conditions:`.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:40:39Z",
-      "updatedAt": "2026-10-07T15:17:26Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T04:13:01Z",
+      "closedAt": "2026-12-03T04:13:01Z",
       "comments": []
     },
     {
@@ -17047,11 +17055,11 @@
       "id": "I_kwDOH6-tI88AAAABQ41ULQ",
       "title": "P-10 \u2014 `algo-domain-member-transform` parameter list is missing a comma",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/706",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -17059,8 +17067,8 @@
       ],
       "body": "- **Location:** [L2793](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2793)\n\n```pseudocode\nFUNC transform(\n    T: domain-membership-triple-record      // <- missing comma\n    signer: [ + $crypto-key-type-choice ],\n```\n\nAll other `FUNC` parameter lists in the document are comma-separated.\n\n**Fix:** Add the comma.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:40:59Z",
-      "updatedAt": "2026-10-07T15:17:28Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T03:58:15Z",
+      "closedAt": "2026-12-03T03:58:15Z",
       "comments": []
     },
     {
@@ -17072,7 +17080,7 @@
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -17080,7 +17088,7 @@
       ],
       "body": "- **Location:** [L2612](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2612), [L2654](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2654), [L2730](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2730)\n\n`algo-rv-transform` ([L2612](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2612)) writes `item.addition.cmtype = reference-values`, `algo-ev-transform` ([L2654](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2654)) writes `ect-add.cmtype = endorsements`, and `algo-ces-transform` ([L2730](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2730)) writes ` sitem.addition.cmtype = \\`endorsements\\` ` \u2014 backticked. The document's pseudocode notation defines no backtick convention.\n\n**Fix:** Use the bare identifier form everywhere.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:41:48Z",
-      "updatedAt": "2026-10-07T15:17:29Z",
+      "updatedAt": "2026-12-02T16:24:59Z",
       "closedAt": null,
       "comments": []
     },
@@ -17089,11 +17097,11 @@
       "id": "I_kwDOH6-tI88AAAABQ42DVw",
       "title": "P-12 \u2014 Transform functions are all named `transform` and cannot be disambiguated",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/708",
-      "state": "OPEN",
+      "state": "CLOSED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [
-        "thomas-fossati"
+        "steven-bellock"
       ],
       "labels": [
         "Verifier Processing",
@@ -17101,8 +17109,8 @@
       ],
       "body": "- **Location:** [L2605](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2605), [L2640](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2640), [L2670](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2670), [L2708](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2708), [L2747](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2747), [L2792](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2792), [L2819](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L2819)\n\nSeven distinct functions all named `FUNC transform(...)`, distinguished only by the CDDL type of their first parameter. The document never states that the pseudocode language supports overloading, and `algo-key-transform` already relies on `TYPEOF` dispatch *inside* one of them, showing that the intent is not uniform.\n\n**Fix:** Give each a distinct name (`transform_rv`, `transform_ev`, \u2026) or state that dispatch is on the first parameter's type.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-11T19:42:29Z",
-      "updatedAt": "2026-10-07T15:17:31Z",
-      "closedAt": null,
+      "updatedAt": "2026-12-03T03:53:06Z",
+      "closedAt": "2026-12-03T03:53:05Z",
       "comments": []
     },
     {
@@ -17311,7 +17319,33 @@
       "labels": [],
       "body": "The following review comments have been noted from Jeremy O'Donoghue (from GSoC Security Team)\n--------------------------------------------------------\n<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"\nxmlns:w=\"urn:schemas-microsoft-com:office:word\"\nxmlns:m=\"http://schemas.microsoft.com/office/2004/12/omml\"\nxmlns=\"http://www.w3.org/TR/REC-html40\">\n\n<head>\n\n<meta name=ProgId content=Word.Document>\n<meta name=Generator content=\"Microsoft Word 15\">\n<meta name=Originator content=\"Microsoft Word 15\">\n<link rel=File-List\nhref=\"file:///C:/Users/yogdes01/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml\">\n<!--[if gte mso 9]><xml>\n <o:OfficeDocumentSettings>\n  <o:AllowPNG/>\n </o:OfficeDocumentSettings>\n</xml><![endif]-->\n<link rel=themeData\nhref=\"file:///C:/Users/yogdes01/AppData/Local/Temp/msohtmlclip1/01/clip_themedata.thmx\">\n<link rel=colorSchemeMapping\nhref=\"file:///C:/Users/yogdes01/AppData/Local/Temp/msohtmlclip1/01/clip_colorschememapping.xml\">\n<!--[if gte mso 9]><xml>\n <w:WordDocument>\n  <w:View>Normal</w:View>\n  <w:Zoom>0</w:Zoom>\n  <w:TrackMoves/>\n  <w:TrackFormatting/>\n  <w:PunctuationKerning/>\n  <w:ValidateAgainstSchemas/>\n  <w:SaveIfXMLInvalid>false</w:SaveIfXMLInvalid>\n  <w:IgnoreMixedContent>false</w:IgnoreMixedContent>\n  <w:AlwaysShowPlaceholderText>false</w:AlwaysShowPlaceholderText>\n  <w:DoNotPromoteQF/>\n  <w:LidThemeOther>EN-US</w:LidThemeOther>\n  <w:LidThemeAsian>X-NONE</w:LidThemeAsian>\n  <w:LidThemeComplexScript>X-NONE</w:LidThemeComplexScript>\n  <w:Compatibility>\n   <w:BreakWrappedTables/>\n   <w:SnapToGridInCell/>\n   <w:WrapTextWithPunct/>\n   <w:UseAsianBreakRules/>\n   <w:DontGrowAutofit/>\n   <w:SplitPgBreakAndParaMark/>\n   <w:EnableOpenTypeKerning/>\n   <w:DontFlipMirrorIndents/>\n   <w:OverrideTableStyleHps/>\n  </w:Compatibility>\n  <m:mathPr>\n   <m:mathFont m:val=\"Cambria Math\"/>\n   <m:brkBin m:val=\"before\"/>\n   <m:brkBinSub m:val=\"&#45;-\"/>\n   <m:smallFrac m:val=\"off\"/>\n   <m:dispDef/>\n   <m:lMargin m:val=\"0\"/>\n   <m:rMargin m:val=\"0\"/>\n   <m:defJc m:val=\"centerGroup\"/>\n   <m:wrapIndent m:val=\"1440\"/>\n   <m:intLim m:val=\"subSup\"/>\n   <m:naryLim m:val=\"undOvr\"/>\n  </m:mathPr></w:WordDocument>\n</xml><![endif]--><!--[if gte mso 9]><xml>\n <w:LatentStyles DefLockedState=\"false\" DefUnhideWhenUsed=\"false\"\n  DefSemiHidden=\"false\" DefQFormat=\"false\" DefPriority=\"99\"\n  LatentStyleCount=\"376\">\n  <w:LsdException Locked=\"false\" Priority=\"0\" QFormat=\"true\" Name=\"Normal\"/>\n  <w:LsdException Locked=\"false\" Priority=\"9\" QFormat=\"true\" Name=\"heading 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"9\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" QFormat=\"true\" Name=\"heading 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"9\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" QFormat=\"true\" Name=\"heading 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"9\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" QFormat=\"true\" Name=\"heading 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"9\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" QFormat=\"true\" Name=\"heading 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"9\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" QFormat=\"true\" Name=\"heading 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"9\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" QFormat=\"true\" Name=\"heading 7\"/>\n  <w:LsdException Locked=\"false\" Priority=\"9\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" QFormat=\"true\" Name=\"heading 8\"/>\n  <w:LsdException Locked=\"false\" Priority=\"9\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" QFormat=\"true\" Name=\"heading 9\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"index 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"index 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"index 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"index 4\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"index 5\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"index 6\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"index 7\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"index 8\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"index 9\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"toc 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"toc 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"toc 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"toc 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"toc 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"toc 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"toc 7\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"toc 8\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"toc 9\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Normal Indent\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"footnote text\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"annotation text\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"header\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"footer\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"index heading\"/>\n  <w:LsdException Locked=\"false\" Priority=\"35\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" QFormat=\"true\" Name=\"caption\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"table of figures\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"envelope address\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"envelope return\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"footnote reference\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"annotation reference\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"line number\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"page number\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"endnote reference\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"endnote text\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"table of authorities\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"macro\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"toa heading\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Bullet\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Number\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List 4\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List 5\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Bullet 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Bullet 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Bullet 4\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Bullet 5\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Number 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Number 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Number 4\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Number 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"10\" QFormat=\"true\" Name=\"Title\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Closing\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Signature\"/>\n  <w:LsdException Locked=\"false\" Priority=\"1\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"Default Paragraph Font\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Body Text\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Body Text Indent\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Continue\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Continue 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Continue 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Continue 4\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"List Continue 5\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Message Header\"/>\n  <w:LsdException Locked=\"false\" Priority=\"11\" QFormat=\"true\" Name=\"Subtitle\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Salutation\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Date\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Body Text First Indent\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Body Text First Indent 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Note Heading\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Body Text 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Body Text 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Body Text Indent 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Body Text Indent 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Block Text\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Hyperlink\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"FollowedHyperlink\"/>\n  <w:LsdException Locked=\"false\" Priority=\"22\" QFormat=\"true\" Name=\"Strong\"/>\n  <w:LsdException Locked=\"false\" Priority=\"20\" QFormat=\"true\" Name=\"Emphasis\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Document Map\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Plain Text\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"E-mail Signature\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Top of Form\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Bottom of Form\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Normal (Web)\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Acronym\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Address\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Cite\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Code\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Definition\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Keyboard\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Preformatted\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Sample\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Typewriter\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"HTML Variable\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Normal Table\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"annotation subject\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"No List\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Outline List 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Outline List 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Outline List 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Simple 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Simple 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Simple 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Classic 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Classic 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Classic 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Classic 4\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Colorful 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Colorful 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Colorful 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Columns 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Columns 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Columns 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Columns 4\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Columns 5\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Grid 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Grid 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Grid 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Grid 4\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Grid 5\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Grid 6\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Grid 7\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Grid 8\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table List 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table List 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table List 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table List 4\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table List 5\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table List 6\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table List 7\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table List 8\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table 3D effects 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table 3D effects 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table 3D effects 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Contemporary\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Elegant\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Professional\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Subtle 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Subtle 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Web 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Web 2\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Web 3\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Balloon Text\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" Name=\"Table Grid\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Table Theme\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" Name=\"Placeholder Text\"/>\n  <w:LsdException Locked=\"false\" Priority=\"1\" QFormat=\"true\" Name=\"No Spacing\"/>\n  <w:LsdException Locked=\"false\" Priority=\"60\" Name=\"Light Shading\"/>\n  <w:LsdException Locked=\"false\" Priority=\"61\" Name=\"Light List\"/>\n  <w:LsdException Locked=\"false\" Priority=\"62\" Name=\"Light Grid\"/>\n  <w:LsdException Locked=\"false\" Priority=\"63\" Name=\"Medium Shading 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"64\" Name=\"Medium Shading 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"65\" Name=\"Medium List 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"66\" Name=\"Medium List 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"67\" Name=\"Medium Grid 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"68\" Name=\"Medium Grid 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"69\" Name=\"Medium Grid 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"70\" Name=\"Dark List\"/>\n  <w:LsdException Locked=\"false\" Priority=\"71\" Name=\"Colorful Shading\"/>\n  <w:LsdException Locked=\"false\" Priority=\"72\" Name=\"Colorful List\"/>\n  <w:LsdException Locked=\"false\" Priority=\"73\" Name=\"Colorful Grid\"/>\n  <w:LsdException Locked=\"false\" Priority=\"60\" Name=\"Light Shading Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"61\" Name=\"Light List Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"62\" Name=\"Light Grid Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"63\" Name=\"Medium Shading 1 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"64\" Name=\"Medium Shading 2 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"65\" Name=\"Medium List 1 Accent 1\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" Name=\"Revision\"/>\n  <w:LsdException Locked=\"false\" Priority=\"34\" QFormat=\"true\"\n   Name=\"List Paragraph\"/>\n  <w:LsdException Locked=\"false\" Priority=\"29\" QFormat=\"true\" Name=\"Quote\"/>\n  <w:LsdException Locked=\"false\" Priority=\"30\" QFormat=\"true\"\n   Name=\"Intense Quote\"/>\n  <w:LsdException Locked=\"false\" Priority=\"66\" Name=\"Medium List 2 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"67\" Name=\"Medium Grid 1 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"68\" Name=\"Medium Grid 2 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"69\" Name=\"Medium Grid 3 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"70\" Name=\"Dark List Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"71\" Name=\"Colorful Shading Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"72\" Name=\"Colorful List Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"73\" Name=\"Colorful Grid Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"60\" Name=\"Light Shading Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"61\" Name=\"Light List Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"62\" Name=\"Light Grid Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"63\" Name=\"Medium Shading 1 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"64\" Name=\"Medium Shading 2 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"65\" Name=\"Medium List 1 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"66\" Name=\"Medium List 2 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"67\" Name=\"Medium Grid 1 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"68\" Name=\"Medium Grid 2 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"69\" Name=\"Medium Grid 3 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"70\" Name=\"Dark List Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"71\" Name=\"Colorful Shading Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"72\" Name=\"Colorful List Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"73\" Name=\"Colorful Grid Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"60\" Name=\"Light Shading Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"61\" Name=\"Light List Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"62\" Name=\"Light Grid Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"63\" Name=\"Medium Shading 1 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"64\" Name=\"Medium Shading 2 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"65\" Name=\"Medium List 1 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"66\" Name=\"Medium List 2 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"67\" Name=\"Medium Grid 1 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"68\" Name=\"Medium Grid 2 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"69\" Name=\"Medium Grid 3 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"70\" Name=\"Dark List Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"71\" Name=\"Colorful Shading Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"72\" Name=\"Colorful List Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"73\" Name=\"Colorful Grid Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"60\" Name=\"Light Shading Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"61\" Name=\"Light List Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"62\" Name=\"Light Grid Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"63\" Name=\"Medium Shading 1 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"64\" Name=\"Medium Shading 2 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"65\" Name=\"Medium List 1 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"66\" Name=\"Medium List 2 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"67\" Name=\"Medium Grid 1 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"68\" Name=\"Medium Grid 2 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"69\" Name=\"Medium Grid 3 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"70\" Name=\"Dark List Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"71\" Name=\"Colorful Shading Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"72\" Name=\"Colorful List Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"73\" Name=\"Colorful Grid Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"60\" Name=\"Light Shading Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"61\" Name=\"Light List Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"62\" Name=\"Light Grid Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"63\" Name=\"Medium Shading 1 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"64\" Name=\"Medium Shading 2 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"65\" Name=\"Medium List 1 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"66\" Name=\"Medium List 2 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"67\" Name=\"Medium Grid 1 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"68\" Name=\"Medium Grid 2 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"69\" Name=\"Medium Grid 3 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"70\" Name=\"Dark List Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"71\" Name=\"Colorful Shading Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"72\" Name=\"Colorful List Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"73\" Name=\"Colorful Grid Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"60\" Name=\"Light Shading Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"61\" Name=\"Light List Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"62\" Name=\"Light Grid Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"63\" Name=\"Medium Shading 1 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"64\" Name=\"Medium Shading 2 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"65\" Name=\"Medium List 1 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"66\" Name=\"Medium List 2 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"67\" Name=\"Medium Grid 1 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"68\" Name=\"Medium Grid 2 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"69\" Name=\"Medium Grid 3 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"70\" Name=\"Dark List Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"71\" Name=\"Colorful Shading Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"72\" Name=\"Colorful List Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"73\" Name=\"Colorful Grid Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"19\" QFormat=\"true\"\n   Name=\"Subtle Emphasis\"/>\n  <w:LsdException Locked=\"false\" Priority=\"21\" QFormat=\"true\"\n   Name=\"Intense Emphasis\"/>\n  <w:LsdException Locked=\"false\" Priority=\"31\" QFormat=\"true\"\n   Name=\"Subtle Reference\"/>\n  <w:LsdException Locked=\"false\" Priority=\"32\" QFormat=\"true\"\n   Name=\"Intense Reference\"/>\n  <w:LsdException Locked=\"false\" Priority=\"33\" QFormat=\"true\" Name=\"Book Title\"/>\n  <w:LsdException Locked=\"false\" Priority=\"37\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" Name=\"Bibliography\"/>\n  <w:LsdException Locked=\"false\" Priority=\"39\" SemiHidden=\"true\"\n   UnhideWhenUsed=\"true\" QFormat=\"true\" Name=\"TOC Heading\"/>\n  <w:LsdException Locked=\"false\" Priority=\"41\" Name=\"Plain Table 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"42\" Name=\"Plain Table 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"43\" Name=\"Plain Table 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"44\" Name=\"Plain Table 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"45\" Name=\"Plain Table 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"40\" Name=\"Grid Table Light\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\" Name=\"Grid Table 1 Light\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"Grid Table 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"Grid Table 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"Grid Table 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"Grid Table 5 Dark\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\" Name=\"Grid Table 6 Colorful\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\" Name=\"Grid Table 7 Colorful\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"Grid Table 1 Light Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"Grid Table 2 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"Grid Table 3 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"Grid Table 4 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"Grid Table 5 Dark Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"Grid Table 6 Colorful Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"Grid Table 7 Colorful Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"Grid Table 1 Light Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"Grid Table 2 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"Grid Table 3 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"Grid Table 4 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"Grid Table 5 Dark Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"Grid Table 6 Colorful Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"Grid Table 7 Colorful Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"Grid Table 1 Light Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"Grid Table 2 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"Grid Table 3 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"Grid Table 4 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"Grid Table 5 Dark Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"Grid Table 6 Colorful Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"Grid Table 7 Colorful Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"Grid Table 1 Light Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"Grid Table 2 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"Grid Table 3 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"Grid Table 4 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"Grid Table 5 Dark Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"Grid Table 6 Colorful Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"Grid Table 7 Colorful Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"Grid Table 1 Light Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"Grid Table 2 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"Grid Table 3 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"Grid Table 4 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"Grid Table 5 Dark Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"Grid Table 6 Colorful Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"Grid Table 7 Colorful Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"Grid Table 1 Light Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"Grid Table 2 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"Grid Table 3 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"Grid Table 4 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"Grid Table 5 Dark Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"Grid Table 6 Colorful Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"Grid Table 7 Colorful Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\" Name=\"List Table 1 Light\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"List Table 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"List Table 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"List Table 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"List Table 5 Dark\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\" Name=\"List Table 6 Colorful\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\" Name=\"List Table 7 Colorful\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"List Table 1 Light Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"List Table 2 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"List Table 3 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"List Table 4 Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"List Table 5 Dark Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"List Table 6 Colorful Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"List Table 7 Colorful Accent 1\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"List Table 1 Light Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"List Table 2 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"List Table 3 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"List Table 4 Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"List Table 5 Dark Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"List Table 6 Colorful Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"List Table 7 Colorful Accent 2\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"List Table 1 Light Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"List Table 2 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"List Table 3 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"List Table 4 Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"List Table 5 Dark Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"List Table 6 Colorful Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"List Table 7 Colorful Accent 3\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"List Table 1 Light Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"List Table 2 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"List Table 3 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"List Table 4 Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"List Table 5 Dark Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"List Table 6 Colorful Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"List Table 7 Colorful Accent 4\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"List Table 1 Light Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"List Table 2 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"List Table 3 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"List Table 4 Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"List Table 5 Dark Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"List Table 6 Colorful Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"List Table 7 Colorful Accent 5\"/>\n  <w:LsdException Locked=\"false\" Priority=\"46\"\n   Name=\"List Table 1 Light Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"47\" Name=\"List Table 2 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"48\" Name=\"List Table 3 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"49\" Name=\"List Table 4 Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"50\" Name=\"List Table 5 Dark Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"51\"\n   Name=\"List Table 6 Colorful Accent 6\"/>\n  <w:LsdException Locked=\"false\" Priority=\"52\"\n   Name=\"List Table 7 Colorful Accent 6\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Mention\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Smart Hyperlink\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Hashtag\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Unresolved Mention\"/>\n  <w:LsdException Locked=\"false\" SemiHidden=\"true\" UnhideWhenUsed=\"true\"\n   Name=\"Smart Link\"/>\n </w:LatentStyles>\n</xml><![endif]-->\n<style>\n<!--\n /* Font Definitions */\n @font-face\n\t{font-family:Wingdings;\n\tpanose-1:5 0 0 0 0 0 0 0 0 0;\n\tmso-font-charset:2;\n\tmso-generic-font-family:auto;\n\tmso-font-pitch:variable;\n\tmso-font-signature:0 268435456 0 0 -2147483648 0;}\n@font-face\n\t{font-family:\"Cambria Math\";\n\tpanose-1:2 4 5 3 5 4 6 3 2 4;\n\tmso-font-charset:0;\n\tmso-generic-font-family:roman;\n\tmso-font-pitch:variable;\n\tmso-font-signature:-536869121 1107305727 33554432 0 415 0;}\n@font-face\n\t{font-family:Aptos;\n\tmso-font-charset:0;\n\tmso-generic-font-family:swiss;\n\tmso-font-pitch:variable;\n\tmso-font-signature:536871559 3 0 0 415 0;}\n /* Style Definitions */\n p.MsoNormal, li.MsoNormal, div.MsoNormal\n\t{mso-style-unhide:no;\n\tmso-style-qformat:yes;\n\tmso-style-parent:\"\";\n\tmargin:0in;\n\tmso-pagination:widow-orphan;\n\tfont-size:12.0pt;\n\tfont-family:\"Aptos\",sans-serif;\n\tmso-fareast-font-family:Aptos;\n\tmso-fareast-theme-font:minor-latin;\n\tmso-bidi-font-family:Aptos;}\n.MsoChpDefault\n\t{mso-style-type:export-only;\n\tmso-default-props:yes;\n\tfont-size:10.0pt;\n\tmso-ansi-font-size:10.0pt;\n\tmso-bidi-font-size:10.0pt;\n\tmso-font-kerning:0pt;\n\tmso-ligatures:none;}\n@page WordSection1\n\t{size:8.5in 11.0in;\n\tmargin:1.0in 1.0in 1.0in 1.0in;\n\tmso-header-margin:.5in;\n\tmso-footer-margin:.5in;\n\tmso-paper-source:0;}\ndiv.WordSection1\n\t{page:WordSection1;}\n /* List Definitions */\n @list l0\n\t{mso-list-id:669597764;\n\tmso-list-template-ids:2072313158;}\n@list l0:level1\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l0:level2\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:1.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l0:level3\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:1.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l0:level4\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:2.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l0:level5\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:2.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l0:level6\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:3.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l0:level7\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:3.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l0:level8\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:4.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l0:level9\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:4.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l1\n\t{mso-list-id:1563058134;\n\tmso-list-template-ids:-785628492;}\n@list l1:level1\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l1:level2\n\t{mso-level-number-format:bullet;\n\tmso-level-text:o;\n\tmso-level-tab-stop:1.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:\"Courier New\";\n\tmso-bidi-font-family:\"Times New Roman\";}\n@list l1:level3\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0a7;\n\tmso-level-tab-stop:1.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Wingdings;}\n@list l1:level4\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0a7;\n\tmso-level-tab-stop:2.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Wingdings;}\n@list l1:level5\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0a7;\n\tmso-level-tab-stop:2.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Wingdings;}\n@list l1:level6\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0a7;\n\tmso-level-tab-stop:3.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Wingdings;}\n@list l1:level7\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0a7;\n\tmso-level-tab-stop:3.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Wingdings;}\n@list l1:level8\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0a7;\n\tmso-level-tab-stop:4.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Wingdings;}\n@list l1:level9\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0a7;\n\tmso-level-tab-stop:4.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Wingdings;}\n@list l2\n\t{mso-list-id:1565530752;\n\tmso-list-template-ids:-903980058;}\n@list l2:level1\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l2:level2\n\t{mso-level-number-format:bullet;\n\tmso-level-text:o;\n\tmso-level-tab-stop:1.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:\"Courier New\";\n\tmso-bidi-font-family:\"Times New Roman\";}\n@list l2:level3\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:1.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l2:level4\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:2.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l2:level5\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:2.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l2:level6\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:3.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l2:level7\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:3.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l2:level8\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:4.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l2:level9\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:4.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l3\n\t{mso-list-id:2117172159;\n\tmso-list-template-ids:1204218738;}\n@list l3:level1\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l3:level2\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:1.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l3:level3\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:1.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l3:level4\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:2.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l3:level5\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:2.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l3:level6\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:3.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l3:level7\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:3.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l3:level8\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:4.0in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\n@list l3:level9\n\t{mso-level-number-format:bullet;\n\tmso-level-text:\uf0b7;\n\tmso-level-tab-stop:4.5in;\n\tmso-level-number-position:left;\n\ttext-indent:-.25in;\n\tmso-ansi-font-size:10.0pt;\n\tfont-family:Symbol;}\nol\n\t{margin-bottom:0in;}\nul\n\t{margin-bottom:0in;}\n-->\n</style>\n<!--[if gte mso 10]>\n<style>\n /* Style Definitions */\n table.MsoNormalTable\n\t{mso-style-name:\"Table Normal\";\n\tmso-tstyle-rowband-size:0;\n\tmso-tstyle-colband-size:0;\n\tmso-style-noshow:yes;\n\tmso-style-priority:99;\n\tmso-style-parent:\"\";\n\tmso-padding-alt:0in 5.4pt 0in 5.4pt;\n\tmso-para-margin:0in;\n\tmso-pagination:widow-orphan;\n\tfont-size:10.0pt;\n\tfont-family:\"Times New Roman\",serif;}\n</style>\n<![endif]-->\n</head>\n\n<body lang=EN-US style='tab-interval:.5in;word-wrap:break-word'>\n<!--StartFragment-->\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>Hi RATS WG,<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>I have been reviewing draft-ietf-rats-corim-12 and come across a\nfew, mostly minor, issues:<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><b><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>Nits</span></b><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<ul style='margin-top:0in' type=disc\n data-editing-info=\"{&quot;applyListStyleFromLevel&quot;:true}\">\n <li class=MsoNormal style='color:black;mso-list:l2 level1 lfo1;tab-stops:list .5in'><span\n     style='mso-fareast-font-family:\"Times New Roman\"'>tagged-int-range\n     (section 5.1.4.8, tag 564) and tagged-integer-range (565) reduce to\n     identical definitions. They are reached differently in\n     measurement-values-map<o:p></o:p></span></li>\n <ul type=circle data-editing-info=\"{&quot;applyListStyleFromLevel&quot;:true}\">\n  <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n      auto;mso-list:l2 level2 lfo1;tab-stops:list 1.0in'><span\n      style='mso-fareast-font-family:\"Times New Roman\"'>? &amp;(int-range: 15)\n      =&gt; int-range-type-choice, &nbsp; ; = int / #6.564([...])<o:p></o:p></span></li>\n </ul>\n</ul>\n\n<p class=MsoNormal style='mso-margin-top-alt:auto;mso-margin-bottom-alt:auto;\nmargin-left:1.0in'><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>? &amp;(integer: 17) &nbsp; =&gt; integer-matcher, &nbsp; &nbsp;\n&nbsp; &nbsp; ; = int / #6.565([...]) / #6.566([2*int])<o:p></o:p></span></p>\n\n<ul type=disc>\n <ul type=circle>\n  <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n      auto;mso-list:l2 level2 lfo1;tab-stops:list 1.0in'><span\n      style='mso-fareast-font-family:\"Times New Roman\"'>As far as I can tell,\n      key 17 can express everything expressible by key 15, so I think 15 is (or\n      should be) redundant. Am I missing something?<o:p></o:p></span></li>\n </ul>\n <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n     auto;mso-list:l2 level1 lfo1;tab-stops:list .5in'><span style='mso-fareast-font-family:\n     \"Times New Roman\"'>Aliases: `svn = svn-type` and `min-svn = svn-type`,\n     both `uint`, so `tagged-svn` and `tagged-min-svn` could take `svn-type`\n     directly and two rules go.<o:p></o:p></span></li>\n <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n     auto;mso-list:l2 level1 lfo1;tab-stops:list .5in'><span style='mso-fareast-font-family:\n     \"Times New Roman\"'>More aliases: `oid-type = bytes` and\n     `raw-value-mask-type = bytes` are the same type under two names;\n     `tag-version-type = uint` duplicates `svn-type`.<o:p></o:p></span></li>\n <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n     auto;mso-list:l2 level1 lfo1;tab-stops:list .5in'><span style='mso-fareast-font-family:\n     \"Times New Roman\"'>`unsigned-corim-map = corim-map` is just an alias and\n     adds no real value.<o:p></o:p></span></li>\n <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n     auto;mso-list:l2 level1 lfo1;tab-stops:list .5in'><span style='mso-fareast-font-family:\n     \"Times New Roman\"'>UUIDs appear both tagged and bare: `tagged-uuid-type =\n     #6.37(uuid-type)` in `$class-id-type-choice`,\n     `$group-id-type-choice`,&nbsp; `$instance-id-type-choice` and\n     `$measured-element-type-choice`, but bare&nbsp; &nbsp;`uuid-type` (`bytes\n     .size 16`) in `$corim-id-type-choice`, `$tag-id-type-choice` and\n     `measurement-values-map` key 10.<o:p></o:p></span></li>\n <ul type=circle data-editing-info=\"{&quot;applyListStyleFromLevel&quot;:true}\">\n  <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n      auto;mso-list:l2 level2 lfo1;tab-stops:list 1.0in'><span\n      style='mso-fareast-font-family:\"Times New Roman\"'>Both options are\n      decodable in each position where the alternatives are also\n      distinguishable, so this is a&nbsp; modelling inconsistency rather than a\n      defect, but it means a bare 16-byte string is a UUID in three places and\n      something else everywhere else.<o:p></o:p></span></li>\n </ul>\n</ul>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><b><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>Optional simplifications</span></b><span style='mso-fareast-font-family:\n\"Times New Roman\";color:black'><o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>Reference-triple-record, endorsed-triple-record,\nstateful-environment-record, trust-dependency-triple-record,\ndomain-membership-triple-record, attest-key-triple-record,\nidentity-triple-record can all be collapsed into a simpler definition:<o:p></o:p></span></p>\n\n<ul type=disc data-editing-info=\"{&quot;applyListStyleFromLevel&quot;:true}\">\n <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n     auto;mso-list:l3 level1 lfo2;tab-stops:list .5in'><span style='mso-fareast-font-family:\n     \"Times New Roman\"'>env-claims-record&lt;Claims&gt; = [environment-map, [+\n     Claims]]<o:p></o:p></span></li>\n</ul>\n\n<p class=MsoNormal style='mso-margin-top-alt:auto;mso-margin-bottom-alt:auto;\nmargin-left:.5in'><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>; reference / endorsed / stateful :\nenv-claims-record&lt;measurement-map&gt;<o:p></o:p></span></p>\n\n<p class=MsoNormal style='mso-margin-top-alt:auto;mso-margin-bottom-alt:auto;\nmargin-left:.5in'><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>; dependency / membership &nbsp; &nbsp; &nbsp; &nbsp; :\nenv-claims-record&lt;environment-map&gt;<o:p></o:p></span></p>\n\n<ul type=disc>\n <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n     auto;mso-list:l3 level1 lfo2;tab-stops:list .5in'><span style='mso-fareast-font-family:\n     \"Times New Roman\"'>There is no ambiguity as the applicable record is set\n     by the triples-map-key used to reach it.<o:p></o:p></span></li>\n</ul>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><b><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>Blockers to single-pass decoding</span></b><span style='mso-fareast-font-family:\n\"Times New Roman\";color:black'><o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<ul style='margin-top:0in' type=disc\n data-editing-info=\"{&quot;applyListStyleFromLevel&quot;:true}\">\n <li class=MsoNormal style='color:black;mso-list:l0 level1 lfo3;tab-stops:list .5in'><span\n     style='mso-fareast-font-family:\"Times New Roman\"'>The payload position of\n     COSE_Sign1-corim / COSE-Sign-corim cannot be resolved by a single-pass\n     decoder.<o:p></o:p></span></li>\n <li class=MsoNormal style='color:black;mso-list:l0 level1 lfo3;tab-stops:list .5in'><span\n     style='mso-fareast-font-family:\"Times New Roman\"'>A wildcard entry whose\n     key space overlaps the maps literal keys makes the value type of optional\n     literal members unenforceable.<o:p></o:p></span></li>\n</ul>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>These two deserve a little more information<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><b><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:#51A7F9'>Over-permissive CDDL for signed blocks</span></b><span\nstyle='mso-fareast-font-family:\"Times New Roman\";color:#51A7F9'><o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>```cddl<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>COSE-Sign1-corim = [<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>&nbsp; protected: bstr\n.cbor protected-corim-header-map,<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>&nbsp; unprotected:\nunprotected-corim-header-map,<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>&nbsp; payload: bstr\n.cbor tagged-unsigned-corim-map / hash-envelope-digest / nil,<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>&nbsp; signature: bstr,<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>]<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>hash-envelope-digest =\nbstr<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>```<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>Hash-envelope-digest is an unconstrained bstr - any bstr matches\n(same for COSE-Sign-corim). This leads to behaviour below:<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n\npayload bytes | what it is | -12 text | with fix\n-- | -- | -- | --\n`40` | `h''`, empty | match | reject\n`41ff` | `h'ff'` \u2014 not even well-formed CBOR | match | reject\n`44d901f5a0` | `501({})` \u2014 well-formed, invalid CoRIM | match | reject\n`4f...` | `501({0:\"x\", 1:[508(...)]})` \u2014 a valid CoRIM | match | match\n`f6` | `nil` \u2014 detached payload | match | match\n\n\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>Other examples<o:p></o:p></span></p>\n\n<ul type=disc>\n <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n     auto;mso-list:l1 level1 lfo4;tab-stops:list .5in'><span style='mso-fareast-font-family:\n     \"Times New Roman\"'>`COSE_Key` (`* cose-label =&gt; cose-value`) \u2014 `{1: -7,\n     2: 1}` matches although`kid` is declared `bstr`;<o:p></o:p></span></li>\n <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n     auto;mso-list:l1 level1 lfo4;tab-stops:list .5in'><span style='mso-fareast-font-family:\n     \"Times New Roman\"'>`protected-corim-header-map-inline`\n     and`protected-corim-header-map-hash-envelope` (`* cose-label =&gt;\n     cose-value`);<o:p></o:p></span></li>\n <li class=MsoNormal style='color:black;mso-margin-top-alt:auto;mso-margin-bottom-alt:\n     auto;mso-list:l1 level1 lfo4;tab-stops:list .5in'><span style='mso-fareast-font-family:\n     \"Times New Roman\"'>`coswid.global-attributes`'s `* coswid.any-attribute`,\n     whose key is`text / int`, which is spliced into ten CoSWID maps. `corpus`\n     is declared `bool`; `{\u2026, 8: 42}` and `{\u2026, 8: &quot;yes&quot;}` both match<o:p></o:p></span></li>\n</ul>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'>Again, a hand-generated decoder might be stricter than what the\nCDDL expresses (although the specification text does not appear to require it),\nbut this is a barrier to automated code generation. Cuts are probably the\nsimplest solution to this problem:<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='mso-fareast-font-family:\"Times New Roman\";\ncolor:black'><o:p>&nbsp;</o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>```cddl<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>cwt-claims = {<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>&amp;(iss: 1) ^=&gt;\ntstr,<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>? &amp;(sub: 2) ^=&gt;\ntstr,<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>? &amp;(exp: 4) ^=&gt;\nint / float,<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>? &amp;(nbf: 5) ^=&gt;\nint / float,<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>* int =&gt; any,<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>}<o:p></o:p></span></p>\n\n<p class=MsoNormal><span style='font-size:10.0pt;font-family:\"Courier New\";\nmso-fareast-font-family:\"Times New Roman\";color:black'>```<o:p></o:p></span></p>\n\n<!--EndFragment-->\n</body>\n\n</html>\n",
       "createdAt": "2026-12-01T10:00:35Z",
-      "updatedAt": "2026-12-01T10:02:26Z",
+      "updatedAt": "2026-12-01T16:24:41Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "steven-bellock",
+          "authorAssociation": "COLLABORATOR",
+          "body": ">tagged-int-range (section 5.1.4.8, tag 564) and tagged-integer-range (565) reduce to identical definitions.\n\nThis is already filed as #628.\n\n>Hash-envelope-digest is an unconstrained bstr - any bstr matches (same for COSE-Sign-corim).\n\nThis is already filed as #536.",
+          "createdAt": "2026-12-01T16:24:41Z",
+          "updatedAt": "2026-12-01T16:24:41Z"
+        }
+      ]
+    },
+    {
+      "number": 746,
+      "id": "I_kwDOH6-tI88AAAABkhIq3A",
+      "title": "Security and Privacy Considerations need TLC",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/746",
+      "state": "OPEN",
+      "author": "thomas-fossati",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [
+        "thomas-fossati"
+      ],
+      "labels": [],
+      "body": "Excerpt from Jeremy's review of -12 regarding security and (missing) privacy considerations:\n\n> ## CoRIM Security and Privacy Considerations\n> 1. Guidance on security is generic and of little value.\n> 1. No analysis on whether the appraisal algorithm could be attacked, e.g. by constructing a malicious CoRIM to exploit the ordering requirement, the dm-relation loop or the DAG checks.\n> 1. No privacy content at all.\n\nThe full review is archived at: https://mailarchive.ietf.org/arch/msg/rats/pK_qJ6hwdQ1LOqlA_UViZX0nDHk/",
+      "createdAt": "2026-12-02T13:15:23Z",
+      "updatedAt": "2026-12-02T16:24:54Z",
       "closedAt": null,
       "comments": []
     }
@@ -97962,7 +97996,7 @@
       "id": "PR_kwDOH6-tI88AAAABDphMOA",
       "title": "Require deterministic encoding before binary comparison",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/711",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -97971,17 +98005,19 @@
       ],
       "body": "Fix #667.",
       "createdAt": "2026-09-15T17:31:23Z",
-      "updatedAt": "2026-11-01T22:39:32Z",
+      "updatedAt": "2026-12-02T15:49:15Z",
       "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
       "baseRefName": "main",
-      "baseRefOid": "0a8f0fe6fa43ab995b573f8de041bc2d36dde554",
+      "baseRefOid": "21b1fe8cbce42479ab6f4a92cf8335a354943595",
       "headRepository": "steven-bellock/draft-ietf-rats-corim",
       "headRefName": "fix-667",
-      "headRefOid": "1441cf52dad7c8fcce3654c60b2e96722f9332e1",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "f7b66b04795c3fe0355ce9661af2466365c82add",
+      "closedAt": "2026-12-02T15:49:14Z",
+      "mergedAt": "2026-12-02T15:49:14Z",
+      "mergedBy": "yogeshbdeshpande",
+      "mergeCommit": {
+        "oid": "587e3155baf08713946a901b4f47c4b88e8f7fbb"
+      },
       "comments": [
         {
           "author": "steven-bellock",
@@ -98049,27 +98085,40 @@
         {
           "id": "PRR_kwDOH6-tI88AAAABP_HBtA",
           "commit": {
-            "abbreviatedOid": "1441cf5"
+            "abbreviatedOid": "f7b66b0"
           },
           "author": "yogeshbdeshpande",
           "authorAssociation": "COLLABORATOR",
           "state": "APPROVED",
           "body": "LGTM! New issue to be created before Merge!",
           "createdAt": "2026-09-30T14:40:18Z",
-          "updatedAt": "2026-10-28T15:53:24Z",
+          "updatedAt": "2026-12-02T15:46:41Z",
           "comments": []
         },
         {
           "id": "PRR_kwDOH6-tI88AAAABVZGtUQ",
           "commit": {
-            "abbreviatedOid": "1441cf5"
+            "abbreviatedOid": "f7b66b0"
           },
           "author": "yogeshbdeshpande",
           "authorAssociation": "COLLABORATOR",
           "state": "APPROVED",
           "body": "LGTM!",
           "createdAt": "2026-11-01T22:31:01Z",
-          "updatedAt": "2026-11-01T22:31:01Z",
+          "updatedAt": "2026-12-02T15:46:41Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbtGGHg",
+          "commit": {
+            "abbreviatedOid": "f7b66b0"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-02T15:46:35Z",
+          "updatedAt": "2026-12-02T15:46:41Z",
           "comments": []
         }
       ]
@@ -99364,7 +99413,7 @@
       "id": "PR_kwDOH6-tI88AAAABJ2Zuug",
       "title": "Make the CWT Claims scope rule checkable",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/730",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -99373,26 +99422,108 @@
       ],
       "body": "Fix #668.\n\nReplaces the \"no semantic overlap with CoRIM tags\" requirement, which no validator can decide, with option A from the 21-Oct-2026 weekly call: the CWT Claims map carries metadata about the CoRIM and its signer only, and a Verifier MUST NOT derive Claims about an Attester from it.\n\nThe data-model section says what the CWT Claims map carries. The Verifier rule is in Phase 1 (CoRIM Trust Anchors), because Sections 4 through 7 don't specify Reference Verifier behavior.\n",
       "createdAt": "2026-10-21T17:54:16Z",
-      "updatedAt": "2026-11-01T22:02:01Z",
+      "updatedAt": "2026-12-02T16:27:47Z",
       "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
       "baseRefName": "main",
-      "baseRefOid": "0a8f0fe6fa43ab995b573f8de041bc2d36dde554",
+      "baseRefOid": "8b1a24d077ca5f473ccfed0b01dc1686c557b93d",
       "headRepository": "steven-bellock/draft-ietf-rats-corim",
       "headRefName": "fix-668",
-      "headRefOid": "105fabf7980217038242e8be883f95bfef6ba114",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "daa458438d8cc4bc7d3ead34f8fc15e4aadf45cf",
+      "closedAt": "2026-12-02T16:23:00Z",
+      "mergedAt": "2026-12-02T16:23:00Z",
+      "mergedBy": "yogeshbdeshpande",
+      "mergeCommit": {
+        "oid": "2aef527419c1443087898035588039fdfdbecb48"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbtNdrg",
+          "commit": {
+            "abbreviatedOid": "105fabf"
+          },
+          "author": "yogeshbdeshpande",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T15:53:07Z",
+          "updatedAt": "2026-12-02T15:53:08Z",
+          "comments": [
+            {
+              "originalPosition": 113,
+              "body": "```suggestion\nIt MUST NOT carry Claims about an Attester.\n```",
+              "createdAt": "2026-12-02T15:53:08Z",
+              "updatedAt": "2026-12-02T15:53:25Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbtNe5A",
+          "commit": {
+            "abbreviatedOid": "105fabf"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T15:53:08Z",
+          "updatedAt": "2026-12-02T15:53:16Z",
+          "comments": [
+            {
+              "originalPosition": 113,
+              "body": "```suggestion\nIt SHALL not carry Claims about an Attester.\n```",
+              "createdAt": "2026-12-02T15:53:08Z",
+              "updatedAt": "2026-12-02T15:53:16Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbtOMLQ",
+          "commit": {
+            "abbreviatedOid": "6da5258"
+          },
+          "author": "yogeshbdeshpande",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "LGTM",
+          "createdAt": "2026-12-02T15:53:46Z",
+          "updatedAt": "2026-12-02T15:53:46Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbtOWrQ",
+          "commit": {
+            "abbreviatedOid": "6da5258"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-02T15:53:55Z",
+          "updatedAt": "2026-12-02T15:53:55Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbtjCwg",
+          "commit": {
+            "abbreviatedOid": "6da5258"
+          },
+          "author": "yogeshbdeshpande",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "LGTM",
+          "createdAt": "2026-12-02T16:14:06Z",
+          "updatedAt": "2026-12-02T16:14:06Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 731,
       "id": "PR_kwDOH6-tI88AAAABJ2Z-lw",
       "title": "Define validity matching when a time is missing",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/731",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -99401,19 +99532,48 @@
       ],
       "body": "Fix #672.\n\nImplements option B (lenient) from the 21-Oct-2026 weekly call. When `CWT-Claims` and `corim-meta` are both present, `nbf`/`not-before` and `exp`/`not-after` are compared only when both sides of a pair are present, and must then represent the same time. A time present on only one side isn't a mismatch.\n\n\"Represent the same time\" is used because the two sides have different encodings: NumericDate in CWT, `time` (tag 1) in `validity-map`.\n\nPR #718 changes the heading levels around this text, so whichever lands second needs a small rebase.\n",
       "createdAt": "2026-10-21T17:54:36Z",
-      "updatedAt": "2026-11-01T22:02:01Z",
+      "updatedAt": "2026-12-02T16:13:20Z",
       "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
       "baseRefName": "main",
-      "baseRefOid": "0a8f0fe6fa43ab995b573f8de041bc2d36dde554",
+      "baseRefOid": "bf76eb8c60a97b9803b5080bec71e4f412db53dd",
       "headRepository": "steven-bellock/draft-ietf-rats-corim",
       "headRefName": "fix-672",
-      "headRefOid": "617c7eb065855d7a5e76f6b4879f6d9e0719300f",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "f2e51ad08230d5dcff63c1ef4c780e2d7d4072ee",
+      "closedAt": "2026-12-02T16:13:20Z",
+      "mergedAt": "2026-12-02T16:13:20Z",
+      "mergedBy": "yogeshbdeshpande",
+      "mergeCommit": {
+        "oid": "8b1a24d077ca5f473ccfed0b01dc1686c557b93d"
+      },
       "comments": [],
-      "reviews": []
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbtKR5Q",
+          "commit": {
+            "abbreviatedOid": "f2e51ad"
+          },
+          "author": "yogeshbdeshpande",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-02T15:50:14Z",
+          "updatedAt": "2026-12-02T16:06:40Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbtKR-w",
+          "commit": {
+            "abbreviatedOid": "f2e51ad"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-02T15:50:14Z",
+          "updatedAt": "2026-12-02T16:06:40Z",
+          "comments": []
+        }
+      ]
     },
     {
       "number": 732,
@@ -99484,7 +99644,7 @@
       "id": "PR_kwDOH6-tI88AAAABJ2ahQQ",
       "title": "Make series evaluation order explicit",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/733",
-      "state": "OPEN",
+      "state": "MERGED",
       "author": "steven-bellock",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
@@ -99493,17 +99653,19 @@
       ],
       "body": "Fix #642.\nFix #669.\n\nImplements option A from the 21-Oct-2026 weekly call. Series entries are evaluated in array order and the first match wins, which is what the processing pseudocode already does. The author is responsible for the order.\n\n- Deletes the undefined \"most precise match is evaluated first\" requirement (#669).\n- Deletes the claim that evaluation order doesn't change the meaning of the triple (#642).\n- In the CoMID section, says only that the entries are ordered and the first matching entry applies, and adds an example of author ordering: narrower conditions before broader ones that include them.\n- States array-order evaluation in Processing `evs` Relations, because Sections 4 through 7 don't specify Reference Verifier behavior.\n\nBoth issues are fixed in one PR because they concern the same three sentences.\n",
       "createdAt": "2026-10-21T17:55:18Z",
-      "updatedAt": "2026-11-01T23:16:05Z",
+      "updatedAt": "2026-12-02T21:14:10Z",
       "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
       "baseRefName": "main",
-      "baseRefOid": "f96f0ce3bbd91f265ac88442affb0b56d66a72bf",
+      "baseRefOid": "587e3155baf08713946a901b4f47c4b88e8f7fbb",
       "headRepository": "steven-bellock/draft-ietf-rats-corim",
       "headRefName": "fix-642",
-      "headRefOid": "49edf2eef35e8b78a7b635561bc3c3921b7de245",
-      "closedAt": null,
-      "mergedAt": null,
-      "mergedBy": null,
-      "mergeCommit": null,
+      "headRefOid": "6ed1ea37087eda9bfee3c04d3dde10153c9d89d9",
+      "closedAt": "2026-12-02T16:06:07Z",
+      "mergedAt": "2026-12-02T16:06:07Z",
+      "mergedBy": "yogeshbdeshpande",
+      "mergeCommit": {
+        "oid": "bf76eb8c60a97b9803b5080bec71e4f412db53dd"
+      },
       "comments": [],
       "reviews": [
         {
@@ -99631,6 +99793,32 @@
               "updatedAt": "2026-11-01T23:16:05Z"
             }
           ]
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbtIdYQ",
+          "commit": {
+            "abbreviatedOid": "6ed1ea3"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-02T15:48:42Z",
+          "updatedAt": "2026-12-02T15:50:46Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbtIfnQ",
+          "commit": {
+            "abbreviatedOid": "6ed1ea3"
+          },
+          "author": "yogeshbdeshpande",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-02T15:48:44Z",
+          "updatedAt": "2026-12-02T15:50:46Z",
+          "comments": []
         }
       ]
     },
@@ -100632,6 +100820,623 @@
           "body": "",
           "createdAt": "2026-11-18T18:10:33Z",
           "updatedAt": "2026-11-18T18:10:33Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 747,
+      "id": "PR_kwDOH6-tI88AAAABTjabXg",
+      "title": "sec and priv cons revamp",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/747",
+      "state": "OPEN",
+      "author": "thomas-fossati",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Fix #746",
+      "createdAt": "2026-12-02T13:15:39Z",
+      "updatedAt": "2026-12-03T01:31:26Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "21b1fe8cbce42479ab6f4a92cf8335a354943595",
+      "headRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "headRefName": "sec-priv-rewrite",
+      "headRefOid": "94c54d68e7c89c9588f02edef55c7b2ad5d4ae5b",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb0r49A",
+          "commit": {
+            "abbreviatedOid": "94c54d6"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "It seems a bit long winded, but correct",
+          "createdAt": "2026-12-03T01:31:26Z",
+          "updatedAt": "2026-12-03T01:31:26Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 748,
+      "id": "PR_kwDOH6-tI88AAAABTmoKpA",
+      "title": "Replace dd with td in the staging area",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/748",
+      "state": "MERGED",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "AI Authored"
+      ],
+      "body": "Fix #697.\nFix #657.\n\nThe trust dependency relation is `td` (`td = [ + td-item ]`), but the staging area called it `dd` in two places:\n\n- `algo-init-sa` declared the parameter as `dd: td` while its body used `td`. It's now `td: td`, without the trailing comma.\n- `stagingarea.cddl` listed `? dd`, a rule that doesn't exist. It now lists `? td`.\n\nBoth issues are fixed in one PR because they're the same typo.\n\n`StagingArea` isn't reachable from any CDDL start rule, so CI doesn't check this rule. Adding a start rule for it, as #657 suggests, isn't part of this PR.\n",
+      "createdAt": "2026-12-02T16:24:42Z",
+      "updatedAt": "2026-12-02T22:51:57Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "2aef527419c1443087898035588039fdfdbecb48",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-697",
+      "headRefOid": "2a54e83a086a0a791e293e46041f993840fe6973",
+      "closedAt": "2026-12-02T22:51:52Z",
+      "mergedAt": "2026-12-02T22:51:52Z",
+      "mergedBy": "steven-bellock",
+      "mergeCommit": {
+        "oid": "424978b94bfbad45449047f1824574077c14d896"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbx8aTQ",
+          "commit": {
+            "abbreviatedOid": "2a54e83"
+          },
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-02T21:24:13Z",
+          "updatedAt": "2026-12-02T22:44:37Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 749,
+      "id": "PR_kwDOH6-tI88AAAABTmoTkQ",
+      "title": "Fix the trust dependency transformation pseudocode",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/749",
+      "state": "MERGED",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "AI Authored"
+      ],
+      "body": "Fix #698.\n\nFixes `algo-trust-dependency-transform`, following `algo-domain-member-transform`:\n\n- `trust-dependcy-triple-record` becomes `trust-dependency-triple-record`.\n- The function returns and constructs a `td-item`, the rule in `intrep-trust-dep-item.cddl`, instead of the undefined `trust-dependency-item` and a single `T-ECT`.\n- The missing `{` is added.\n- `members` becomes `trustees` in all four places, because neither the triple nor the T-ECT has `members`.\n\nThe condition's `authority` is still not set; #701 makes it optional.\n",
+      "createdAt": "2026-12-02T16:24:49Z",
+      "updatedAt": "2026-12-03T04:26:09Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "b2ac3f4558b3bb40619096f76421e6a85cacc612",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-698",
+      "headRefOid": "fd8aeaefa0bbf1a554cd6399c9b7b5b2ec3a6282",
+      "closedAt": "2026-12-03T04:26:09Z",
+      "mergedAt": "2026-12-03T04:26:09Z",
+      "mergedBy": "thomas-fossati",
+      "mergeCommit": {
+        "oid": "9230a33e4696622b8e137c6f74154eb325d0e3b9"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb0qUTQ",
+          "commit": {
+            "abbreviatedOid": "fd8aeae"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T01:28:26Z",
+          "updatedAt": "2026-12-03T04:22:11Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb2G-dQ",
+          "commit": {
+            "abbreviatedOid": "fd8aeae"
+          },
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T04:21:57Z",
+          "updatedAt": "2026-12-03T04:22:11Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 750,
+      "id": "PR_kwDOH6-tI88AAAABTmocIg",
+      "title": "Align the CES transformation pseudocode with its CDDL",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/750",
+      "state": "OPEN",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "AI Authored"
+      ],
+      "body": "Fix #699.\nFix #707.\n\nRewrites `algo-ces-transform` to match the CDDL of the CES triple, `series-item` and the Endorsement ECTs:\n\n- Reads `T.common-condition` (the actual member name) instead of `T.condition`.\n- Builds `series-item.condition` and `series-item.addition` as lists of ECTs, as the CDDL defines them.\n- Allows an empty `claims-list` (`[ * measurement-map ]`): the common claims are converted one at a time with `mm_to_em`, because `mms_to_ems` takes a non-empty list.\n- Removes the `csr.series.condition.authorized-by` fallback, which was a type error (`csr.condition` is a list of `measurement-map`s). The `authorized-by` of those measurement maps is ignored, as it is in every transform, because `mm_to_em` doesn't carry it over.\n- Appends each series item with `item.series::APPEND(sitem)` instead of `INDEXOF`. Nothing else uses `INDEXOF`, so it's removed from the Primitive Operations table.\n- Uses `:=` for new variables, `IN` instead of `in`, and 4-space indentation.\n- Writes `endorsements` without backticks, like the other transforms (#707).\n\n#707 is fixed here because the only inconsistent `cmtype` literal is in this function.\n",
+      "createdAt": "2026-12-02T16:24:56Z",
+      "updatedAt": "2026-12-03T23:48:36Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "2aef527419c1443087898035588039fdfdbecb48",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-699",
+      "headRefOid": "24b39279756fd7771251dc425fa6dab736bea923",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "body": "I'm confused by `common-condition` because there is no intrep cddl with that name. There is `Endorsement-condition-ECT` which is within `ECT-common`.  `authority` is a member of `ECT-common`. So it would be using `Endorsement-condition-ECT`.`authority`. ",
+          "createdAt": "2026-12-03T01:23:41Z",
+          "updatedAt": "2026-12-03T01:23:41Z"
+        },
+        {
+          "author": "steven-bellock",
+          "authorAssociation": "COLLABORATOR",
+          "body": "`common-condition` is a CoMID name rather than an `intrep` one. `T` is the `input conditional-endorsement-series-triple-record`, and `common-condition` is its first member. https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/3199f3bee90095b182f1e36d53c3d534efb8521a/cddl/conditional-endorsement-series-triple-record.cddl#L1-L8\r\n\r\nThe function reads that CoMID triple and builds `intrep` ECTs from it. `ect-cond` is the `Endorsement-condition-ECT`, so\r\n```\r\nect-cond.authority = T.common-condition.authorized-by\r\n```\r\nsets `Endorsement-condition-ECT.authority` to the triple's authorized-by. The old code read `T.condition`, which is not in the CDDL (item 1 of #699).",
+          "createdAt": "2026-12-03T23:48:36Z",
+          "updatedAt": "2026-12-03T23:48:36Z"
+        }
+      ],
+      "reviews": []
+    },
+    {
+      "number": 751,
+      "id": "PR_kwDOH6-tI88AAAABTmomiA",
+      "title": "Return TRUE from the trust dependency match only when all trustees are members",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/751",
+      "state": "MERGED",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "AI Authored"
+      ],
+      "body": "Fix #700.\n\n`BREAK` left only the inner loop, so `algo-process-trust-dep` returned TRUE whenever the environment matched, whether or not the trustees were members.\n\n- A trustee that isn't a member now clears a flag, and the search moves on to the next M-ECT. The function returns TRUE only if an M-ECT with the condition's `environment` lists every trustee among its `members`.\n- The undefined selector `ACS.ECT(.cm==member)` becomes `TYPEOF(ect) == M-ECT`.\n- `ACS::MATCH` becomes `acs::MATCH`, as in the Primitive Operations table.\n- The comment uses `//`, and the closing `}` is added.\n\nWhat counts as a match (direct membership in one M-ECT) is unchanged.\n",
+      "createdAt": "2026-12-02T16:25:05Z",
+      "updatedAt": "2026-12-03T04:20:42Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "913a95ed2098caf0acd8a3a7e8110cd84de6377a",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-700",
+      "headRefOid": "e0d722f21bc7afcc17ecd086cc8518f8f3721cde",
+      "closedAt": "2026-12-03T04:20:41Z",
+      "mergedAt": "2026-12-03T04:20:41Z",
+      "mergedBy": "thomas-fossati",
+      "mergeCommit": {
+        "oid": "b2ac3f4558b3bb40619096f76421e6a85cacc612"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb0eNPA",
+          "commit": {
+            "abbreviatedOid": "e0d722f"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "LGTM",
+          "createdAt": "2026-12-03T01:07:37Z",
+          "updatedAt": "2026-12-03T04:18:10Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb2FMpQ",
+          "commit": {
+            "abbreviatedOid": "e0d722f"
+          },
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T04:17:55Z",
+          "updatedAt": "2026-12-03T04:18:10Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 752,
+      "id": "PR_kwDOH6-tI88AAAABTmovgw",
+      "title": "Make authority optional in the domain, trust dependency and key condition ECTs",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/752",
+      "state": "MERGED",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "AI Authored"
+      ],
+      "body": "Fix #701.\n\n`Domain-condition-ECT`, `Trust-Dependency-condition-ECT` and `Key-condition-ECT` required `authority`, but the transforms set it only from the key triples' optional `authorized-by`, and never for domain membership or trust dependency.\n\nThis makes `authority` optional in the three condition ECTs, as it already is in `Reference-Value-condition-ECT` and `Endorsement-condition-ECT`. That matches the rationale in ECT-common (#635): `authority` is mandatory in addition ECTs, but not every relation uses it as a matching criterion.\n\nThe issue's other option, setting `condition.authority` in each transform, would need a value that the domain membership and trust dependency triples don't carry.\n\nI couldn't run the CDDL checks locally.\n",
+      "createdAt": "2026-12-02T16:25:13Z",
+      "updatedAt": "2026-12-03T04:38:44Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "1813fcd13176f33a49293b65438a6e4bc3fbc86f",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-701",
+      "headRefOid": "b390d7e4f3f68d622528b25870e4587d36132a04",
+      "closedAt": "2026-12-03T04:38:43Z",
+      "mergedAt": "2026-12-03T04:38:43Z",
+      "mergedBy": "thomas-fossati",
+      "mergeCommit": {
+        "oid": "3199f3bee90095b182f1e36d53c3d534efb8521a"
+      },
+      "comments": [
+        {
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "body": "I built it locally successfully",
+          "createdAt": "2026-12-03T01:02:18Z",
+          "updatedAt": "2026-12-03T01:02:18Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb0asSg",
+          "commit": {
+            "abbreviatedOid": "b390d7e"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T01:01:42Z",
+          "updatedAt": "2026-12-03T04:36:35Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb2PCdA",
+          "commit": {
+            "abbreviatedOid": "b390d7e"
+          },
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T04:38:30Z",
+          "updatedAt": "2026-12-03T04:38:30Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 753,
+      "id": "PR_kwDOH6-tI88AAAABTmo5VA",
+      "title": "Introduce the acs variable in init_acs",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/753",
+      "state": "MERGED",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "AI Authored"
+      ],
+      "body": "Fix #702.\n\n- `init_acs` now introduces `acs` with `acs := ACS::NEW()` before appending to it.\n- A new sentence says the initialized ACS is never empty, because an `ae` relation contains at least one `ae-item`. The empty case the issue asks about can't occur, so no new requirement is needed.\n",
+      "createdAt": "2026-12-02T16:25:21Z",
+      "updatedAt": "2026-12-03T04:35:58Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "9230a33e4696622b8e137c6f74154eb325d0e3b9",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-702",
+      "headRefOid": "1511a221aecb0f55b81f2803f9637d3c52301726",
+      "closedAt": "2026-12-03T04:35:58Z",
+      "mergedAt": "2026-12-03T04:35:58Z",
+      "mergedBy": "thomas-fossati",
+      "mergeCommit": {
+        "oid": "1813fcd13176f33a49293b65438a6e4bc3fbc86f"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb0VMkQ",
+          "commit": {
+            "abbreviatedOid": "1511a22"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T00:52:58Z",
+          "updatedAt": "2026-12-03T04:28:53Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb2Itjg",
+          "commit": {
+            "abbreviatedOid": "1511a22"
+          },
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T04:25:46Z",
+          "updatedAt": "2026-12-03T04:28:54Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 754,
+      "id": "PR_kwDOH6-tI88AAAABTmpCfA",
+      "title": "Fix the series match pseudocode and dispatch evs relations to it",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/754",
+      "state": "OPEN",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "AI Authored"
+      ],
+      "body": "Fix #703.\nFix #646.\n\nThe `evs` pseudocode defined a second `match_and_augment` and a `SERIES-MATCH` that used an undefined `SERIES` type, declared a single ECT but returned a list, had no return when nothing matched, and was called with `=` instead of `:=`.\n\n- Both functions are replaced by one `series_match_and_augment(acs, rel: evs)`. It tries the series items in array order, appends the additions of the first one that matches, and stops, as Processing `evs` Relations already says.\n- `match_and_augment` passes each `evs` relation to it, because an `evs-item` has `series` rather than `condition` and `addition` (#646). Other relations are processed as before.\n\n#646 is fixed here because both issues concern the same two functions. The new branch in `algo-match-and-augment` is in the area #644 may also change.\n",
+      "createdAt": "2026-12-02T16:25:29Z",
+      "updatedAt": "2026-12-03T07:58:29Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "2aef527419c1443087898035588039fdfdbecb48",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-703",
+      "headRefOid": "e3364e028b11fd7ac6116c2519ce2d05d286e370",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [
+        {
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "body": "> I think this is better pseudo code but it changes the top level match-and-augment function which others were loathe to do.\n\nunsure why but my ears are burning :-)\n\n> But I'm OK with it.\n\nI don't think this is necessarily the right approach.\n\nWe already state that MATCH and APPEND are relation-specific -- and we also have new prose in main about overloaded functions.  In that spirit, we just need to define an overloaded MATCH for series that scans item.series in order and selects the first matching addition.\n\n",
+          "createdAt": "2026-12-03T07:58:29Z",
+          "updatedAt": "2026-12-03T07:58:29Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb0UVyQ",
+          "commit": {
+            "abbreviatedOid": "e3364e0"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "I think this is better pseudo code but it changes the top level match-and-augment function which others were loathe to do. But I'm OK with it.",
+          "createdAt": "2026-12-03T00:51:24Z",
+          "updatedAt": "2026-12-03T00:51:24Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 755,
+      "id": "PR_kwDOH6-tI88AAAABTmpMgg",
+      "title": "Guard the optional conditions in the key transformation",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/755",
+      "state": "MERGED",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "AI Authored"
+      ],
+      "body": "Fix #705.\n\n`conditions` is optional in `attest-key-triple-record` and `identity-triple-record`, so `algo-key-transform` now checks `IF T.conditions:` before reading `mkey` and `authorized-by`.\n",
+      "createdAt": "2026-12-02T16:25:37Z",
+      "updatedAt": "2026-12-03T04:13:00Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "a5183fe17082f84310eb28950766ae620a238d56",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-705",
+      "headRefOid": "31faf3dc0437ad61ab58d6838413940b5847f9e0",
+      "closedAt": "2026-12-03T04:12:59Z",
+      "mergedAt": "2026-12-03T04:12:59Z",
+      "mergedBy": "thomas-fossati",
+      "mergeCommit": {
+        "oid": "913a95ed2098caf0acd8a3a7e8110cd84de6377a"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb0RRlw",
+          "commit": {
+            "abbreviatedOid": "31faf3d"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T00:46:04Z",
+          "updatedAt": "2026-12-03T04:06:40Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb0UvXQ",
+          "commit": {
+            "abbreviatedOid": "31faf3d"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T00:52:11Z",
+          "updatedAt": "2026-12-03T04:06:41Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb1_RMA",
+          "commit": {
+            "abbreviatedOid": "31faf3d"
+          },
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T04:06:23Z",
+          "updatedAt": "2026-12-03T04:06:41Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 756,
+      "id": "PR_kwDOH6-tI88AAAABTmpYyw",
+      "title": "Add the missing comma in the domain membership transformation",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/756",
+      "state": "MERGED",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "AI Authored"
+      ],
+      "body": "Fix #706.\n\nAdds the missing comma after the first parameter of `algo-domain-member-transform`.\n",
+      "createdAt": "2026-12-02T16:25:48Z",
+      "updatedAt": "2026-12-03T03:58:14Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "57f36ce4c5e39367d8dabb3e3f05c8770c8ada99",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-706",
+      "headRefOid": "139b7d42220c3284d237eeb281b7d88b4121d09b",
+      "closedAt": "2026-12-03T03:58:14Z",
+      "mergedAt": "2026-12-03T03:58:13Z",
+      "mergedBy": "thomas-fossati",
+      "mergeCommit": {
+        "oid": "a5183fe17082f84310eb28950766ae620a238d56"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb0Q3qA",
+          "commit": {
+            "abbreviatedOid": "139b7d4"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T00:45:19Z",
+          "updatedAt": "2026-12-03T03:55:05Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb15j9Q",
+          "commit": {
+            "abbreviatedOid": "139b7d4"
+          },
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T03:54:10Z",
+          "updatedAt": "2026-12-03T03:55:05Z",
+          "comments": []
+        }
+      ]
+    },
+    {
+      "number": 757,
+      "id": "PR_kwDOH6-tI88AAAABTmpgyw",
+      "title": "State that pseudocode functions can be overloaded",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/757",
+      "state": "MERGED",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [
+        "AI Authored"
+      ],
+      "body": "Fix #708.\n\nAdds a paragraph to Pseudocode Notation saying that functions can be overloaded: several functions can have the same name if their parameter types differ. This makes the seven `transform` functions unambiguous without renaming them. The relation-specific variants of `acs::MATCH` already depend on the same rule.\n\nThe issue's other option, renaming the functions, would change lines that #698, #699 and #706 also change.\n",
+      "createdAt": "2026-12-02T16:25:55Z",
+      "updatedAt": "2026-12-03T03:53:03Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "424978b94bfbad45449047f1824574077c14d896",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-708",
+      "headRefOid": "e4e6b5fc447be55ad2f4e3da0f02ad57dec5f7ed",
+      "closedAt": "2026-12-03T03:53:03Z",
+      "mergedAt": "2026-12-03T03:53:03Z",
+      "mergedBy": "thomas-fossati",
+      "mergeCommit": {
+        "oid": "57f36ce4c5e39367d8dabb3e3f05c8770c8ada99"
+      },
+      "comments": [],
+      "reviews": [
+        {
+          "id": "PRR_kwDOH6-tI88AAAABbyG14g",
+          "commit": {
+            "abbreviatedOid": "9062ebe"
+          },
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "state": "COMMENTED",
+          "body": "",
+          "createdAt": "2026-12-02T21:36:37Z",
+          "updatedAt": "2026-12-02T21:36:37Z",
+          "comments": [
+            {
+              "originalPosition": 14,
+              "body": "I like that we add the clarification.  But could we simply refer to good old function overloading?",
+              "createdAt": "2026-12-02T21:36:37Z",
+              "updatedAt": "2026-12-02T21:36:37Z"
+            }
+          ]
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb0QfEQ",
+          "commit": {
+            "abbreviatedOid": "e4e6b5f"
+          },
+          "author": "nedmsmith",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "",
+          "createdAt": "2026-12-03T00:44:40Z",
+          "updatedAt": "2026-12-03T00:44:40Z",
+          "comments": []
+        },
+        {
+          "id": "PRR_kwDOH6-tI88AAAABb14tNg",
+          "commit": {
+            "abbreviatedOid": "e4e6b5f"
+          },
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "state": "APPROVED",
+          "body": "thanks!",
+          "createdAt": "2026-12-03T03:52:21Z",
+          "updatedAt": "2026-12-03T03:52:21Z",
           "comments": []
         }
       ]
