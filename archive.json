@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-08T10:39:41.930105+00:00",
+  "timestamp": "2026-12-10T14:03:57.838933+00:00",
   "repo": "ietf-rats-wg/draft-ietf-rats-corim",
   "labels": [
     {
@@ -16589,7 +16589,7 @@
       ],
       "body": "- **Location:** [L3560-3562](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L3560-L3562)\n\n```markdown\n## New COSE Header Parameters\n\n\n## New CBOR Tags {#sec-iana-cbor-tags}\n```\n\nThe section has a title and no content. The document defines and normatively requires COSE header parameter **8** (`corim-meta`, [L590](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L590), [`cddl/protected-corim-header-map.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/protected-corim-header-map.cddl)), which is not a registered COSE header parameter and has no registration request here. Without this section the `corim-meta` codepoint has no IANA basis.\n\n**Fix:** Add the registration request for `corim-meta` (label 8) in the \"COSE Header Parameters\" registry, including value type, value registry and description. Confirm whether labels 258/259/260 (hash-envelope parameters) are registered by {{-cose-hash-envelope}} or need requesting here.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-09T21:44:27Z",
-      "updatedAt": "2026-10-07T15:06:31Z",
+      "updatedAt": "2026-12-09T15:53:24Z",
       "closedAt": null,
       "comments": [
         {
@@ -16612,6 +16612,13 @@
           "body": "Procedure for early allocation: https://www.rfc-editor.org/rfc/rfc7120.html#section-3.1",
           "createdAt": "2026-09-23T14:40:07Z",
           "updatedAt": "2026-09-23T14:40:07Z"
+        },
+        {
+          "author": "yogeshbdeshpande",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Request @henkbirkholz to check, TCG CoRIM Meta Map  and request for registration (if not already done).",
+          "createdAt": "2026-12-09T15:53:24Z",
+          "updatedAt": "2026-12-09T15:53:24Z"
         }
       ]
     },
@@ -16785,9 +16792,17 @@
       ],
       "body": "- **Location:** [`cddl/corim-role-type-choice.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/corim-role-type-choice.cddl), [`cddl/comid-role-type-choice.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/comid-role-type-choice.cddl); {{sec-iana-cons}}\n\nBoth role type choices are extensible sockets with allocated integer codepoints (`manifest-creator: 1`, `manifest-signer: 2`; `tag-creator: 0`, `creator: 1`, `maintainer: 2`), and the document explicitly anticipates future roles. No IANA registry is requested for either, so future allocations have no coordination point. Similarly, `$tag-rel-type-choice` (`supplements: 0`, `replaces: 1`) has no registry.\n\n**Fix:** Add registries for CoRIM Role, CoMID Role and Tag Relationship type choices, or state that extension is by profile only.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-09T22:10:17Z",
-      "updatedAt": "2026-10-07T15:06:43Z",
+      "updatedAt": "2026-12-09T15:47:24Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "yogeshbdeshpande",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Add the tables and the initial registrations, follow guidance from https://www.rfc-editor.org/info/rfc9393/#name-software-id-link-relationsh",
+          "createdAt": "2026-12-09T15:47:24Z",
+          "updatedAt": "2026-12-09T15:47:24Z"
+        }
+      ]
     },
     {
       "number": 689,
@@ -17364,6 +17379,30 @@
       "updatedAt": "2026-12-07T14:04:16Z",
       "closedAt": null,
       "comments": []
+    },
+    {
+      "number": 759,
+      "id": "I_kwDOH6-tI88AAAABmzCyUA",
+      "title": "Processing CoMID \"Linked Tag\"",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/759",
+      "state": "OPEN",
+      "author": "thomas-fossati",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "CoMID's [Linked Tag](https://www.ietf.org/archive/id/draft-ietf-rats-corim-12.html#section-5.1.3) lets the supply chain specify which CoMID(s) a given CoMID is intended to supplement and/or replace.\n\nThis is relevant information for the CoRIM verifier algorithm and should be clearly spelled out.\n\n",
+      "createdAt": "2026-12-09T15:07:53Z",
+      "updatedAt": "2026-12-09T15:12:12Z",
+      "closedAt": null,
+      "comments": [
+        {
+          "author": "yogeshbdeshpande",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Just check CoSWID spec for alignment of terms used for linked relationship.",
+          "createdAt": "2026-12-09T15:12:12Z",
+          "updatedAt": "2026-12-09T15:12:12Z"
+        }
+      ]
     }
   ],
   "pulls": [
@@ -100850,9 +100889,9 @@
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
-      "body": "Fix #746",
+      "body": "Fix #746\n\nSee https://ietf-rats-wg.github.io/draft-ietf-rats-corim/sec-priv-rewrite/draft-ietf-rats-corim.html#section-10",
       "createdAt": "2026-12-02T13:15:39Z",
-      "updatedAt": "2026-12-03T01:31:26Z",
+      "updatedAt": "2026-12-09T15:30:26Z",
       "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
       "baseRefName": "main",
       "baseRefOid": "21b1fe8cbce42479ab6f4a92cf8335a354943595",
