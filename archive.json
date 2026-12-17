@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-15T19:15:38.581530+00:00",
+  "timestamp": "2026-12-17T05:29:33.052336+00:00",
   "repo": "ietf-rats-wg/draft-ietf-rats-corim",
   "labels": [
     {
@@ -17390,9 +17390,9 @@
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
-      "body": "CoMID's [Linked Tag](https://www.ietf.org/archive/id/draft-ietf-rats-corim-12.html#section-5.1.3) lets the supply chain specify which CoMID(s) a given CoMID is intended to supplement and/or replace.\n\nThis is relevant information for the CoRIM verifier algorithm and should be clearly spelled out.\n\n",
+      "body": "CoMID's [Linked Tag](https://www.ietf.org/archive/id/draft-ietf-rats-corim-12.html#section-5.1.3) lets the supply chain specify which CoMID(s) a given CoMID is intended to supplement and/or replace.\n\nThis is relevant information for the CoRIM verifier algorithm (phase 1) and should be clearly spelled out.\n\n",
       "createdAt": "2026-12-09T15:07:53Z",
-      "updatedAt": "2026-12-09T15:12:12Z",
+      "updatedAt": "2026-12-16T16:08:19Z",
       "closedAt": null,
       "comments": [
         {
@@ -17401,22 +17401,29 @@
           "body": "Just check CoSWID spec for alignment of terms used for linked relationship.",
           "createdAt": "2026-12-09T15:12:12Z",
           "updatedAt": "2026-12-09T15:12:12Z"
+        },
+        {
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "body": "There is a related question of whether aligning the relations vocabulary with SCITT.  See: https://datatracker.ietf.org/meeting/127/materials/slides-127-scitt-unique-identification-semantic-correlation-00",
+          "createdAt": "2026-12-16T16:08:18Z",
+          "updatedAt": "2026-12-16T16:08:18Z"
         }
       ]
     },
     {
       "number": 760,
       "id": "I_kwDOH6-tI88AAAABozfimQ",
-      "title": "In multi-signer mode, allow `protected` to be the empty `bstr`",
+      "title": "multi-signature w/ single authority description is wrong",
       "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/760",
       "state": "OPEN",
       "author": "thomas-fossati",
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [],
-      "body": "To support the single-authority use case, we should make allow `protected` to be the empty `bstr`:\n\n```\nsignature-structure = [\n  protected: bstr .cbor protected-corim-header-map / bstr .size 0,\n  unprotected: unprotected-corim-header-map,\n  signature: bstr,\n]\n```",
+      "body": "As discussed today in the CoRIM call with @henkbirkholz and @nedmsmith.\n\nS4.2.3.2 currently reads as if the body headers describe the first signature, which clearly makes no sense.\n\nThe theory is that the body headers get what's common across all the signatures which, for multiple-signatures w/ single authority , should be:\n1. content type\n2. meta (i.e., details about the *single* authority)\n\nEach signature should carry the signature specific bits, e.g.:\n1. kid\n2. alg\n3. certs\n",
       "createdAt": "2026-12-15T17:49:16Z",
-      "updatedAt": "2026-12-15T17:49:16Z",
+      "updatedAt": "2026-12-16T17:40:30Z",
       "closedAt": null,
       "comments": []
     }
