@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-17T05:29:33.052336+00:00",
+  "timestamp": "2026-12-20T04:36:51.366767+00:00",
   "repo": "ietf-rats-wg/draft-ietf-rats-corim",
   "labels": [
     {
@@ -17376,9 +17376,24 @@
       "labels": [],
       "body": "In order to use it in CoSERV queries by ID, as well as any other protocols that may reference CoRIM objects, it would be preferable for the CoRIM IDs to be [Collision-Resistant Names](https://www.ietf.org/archive/id/draft-ietf-rats-corim-12.html#section-1.1.1-2.16.1), similar to other CoRIM-related identifiers (e.g., CoMID IDs).",
       "createdAt": "2026-12-07T14:04:16Z",
-      "updatedAt": "2026-12-07T14:04:16Z",
+      "updatedAt": "2026-12-18T18:05:31Z",
       "closedAt": null,
-      "comments": []
+      "comments": [
+        {
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "body": "Also, it'd be good to add a couple of examples using tag URIs and UUIDv5 s.",
+          "createdAt": "2026-12-18T17:39:08Z",
+          "updatedAt": "2026-12-18T17:39:08Z"
+        },
+        {
+          "author": "thomas-fossati",
+          "authorAssociation": "COLLABORATOR",
+          "body": "The examples can be constructed using ACME (DNS:acme.example) and product \"gizmo\" at release 1.0.0.\nACME can be given PEN number 32473 -- which is reserved for use in documentation -- so the complete arc is 1.3.6.1.4.1.32473.\n\n\n### Tag URI\n\n```\ntag:acme.example,2026:gizmo:1.0.0\n```\n\n2026 is the year in which ACME controlled acme.example.\n\n### UUIDv5\n\nThe namespace is computed from the OID:\n```\nuuid5(NAMESPACE_OID, \"1.3.6.1.4.1.32473\") = 90ca7846-4948-5998-b367-8fc400f0f0bb\n```\n\nAnd the complete UUIDv5 is computed from the namespace and the product/release string \"gizmo:1.0.0\"\n```\n26ea9768-546e-506f-b846-7a466da41db0\n```\n\n```cbor-diag\n37(h'26ea9768546e506fb8467a466da41db0')\n```\n\nURN:\n```\nurn:uuid:26ea9768-546e-506f-b846-7a466da41db0\n```\n\n(When using the UUID form, one needs to publish the namespace UUID and the product:release naming convention, otherwise no one is able to repro.)\n",
+          "createdAt": "2026-12-18T18:04:46Z",
+          "updatedAt": "2026-12-18T18:05:31Z"
+        }
+      ]
     },
     {
       "number": 759,
@@ -17424,6 +17439,22 @@
       "body": "As discussed today in the CoRIM call with @henkbirkholz and @nedmsmith.\n\nS4.2.3.2 currently reads as if the body headers describe the first signature, which clearly makes no sense.\n\nThe theory is that the body headers get what's common across all the signatures which, for multiple-signatures w/ single authority , should be:\n1. content type\n2. meta (i.e., details about the *single* authority)\n\nEach signature should carry the signature specific bits, e.g.:\n1. kid\n2. alg\n3. certs\n",
       "createdAt": "2026-12-15T17:49:16Z",
       "updatedAt": "2026-12-16T17:40:30Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 761,
+      "id": "I_kwDOH6-tI88AAAABpxuZQQ",
+      "title": "Clarify \"one of\" semantics for domain membership and trust dependency triples",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/761",
+      "state": "OPEN",
+      "author": "smo4201",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "## Use case\n\nThe Reference Values of an Attester are often provided by several CoRIMs from different suppliers, e.g., firmware, OS and application. An application CoRIM is typically valid together with more than one OS CoRIM, e.g., an application image released for OS build A or OS build B, which in turn runs on firmware X or firmware Y. The Verifier must accept the application only if one of the compatible OS builds has been appraised. Enumerating every valid combination in a single CoRIM does not scale, as the components are released independently and the number of combinations grows multiplicatively.\n\nIf this is not the right place to bring this up, please let me know. I'd also be happy to discuss this in any other forum that might be more appropriate.\n\nThe requirement came up in the context of attesting Confidential VMs (partially augmented with vTPMs) running complex software stacks on commodity operating systems. Our goal is to trace each reference value back to its corresponding source code revision and support updating these values as the software evolves.\n\n## Problem\n\nThe draft does not clearly define how such alternatives are expressed:\n\n1. Section 5.1.11.2 is ambiguous on whether a TDT requires all or any trustees. It states that \"an environment can only be fully trusted if one or more trustee environments have been appraised and found to be trustworthy\", but also that a candidate \"can only be trusted if the trustee environments it depends on exist\" and that \"a trust appraisal of domain-id is not complete without appraisal of the trustees\".\n\n2. A DMT is only added to the ACS if all members match (Section 8.3.4.3.4). The only way to express alternatives is therefore several DMTs with the same domain-id, one per alternative composition. The draft neither allows nor forbids this, and does not define the result if more than one of them matches.\n\n3. In Figure 49, the inner `BREAK` on a trustee that is not a member exits the trustee loop and then reaches `RETURN TRUE`. A dm-item with a matching environment is thus accepted even if the trustees are not members of it. If my understanding is correct, this is a bug. I can also open a separate issue and propose a fix if desired. \n\n## Proposed changes\n\n- Section 5.1.11.2: State that a TDT requires all listed trustees and remove the \"one or more\" wording.\n- Section 5.1.11.1 and 8.3.4.3.4: Explicitly allow multiple DMTs with the same domain-id. Each DMT describes an alternative composition of the domain, and the domain is added to the ACS if any of them matches. Define the outcome if several match, e.g., one Domain ECT per matching DMT.\n- Add a short example showing alternatives, for example:\n\n  ```\n  DMT(base, [os-a])\n  DMT(base, [os-b])\n  DMT(app-domain, [app, base])\n  TDT(app-domain, [base])\n  ```\n  `app-domain` is trusted if `app` and either `os-a` or `os-b` have been appraised.\n- Figure 49: Continue with the next dm-item if a trustee is not a member, and only return true if all trustees are members.\n\n## Open question\n\nAre domain triples intended for expressing compatibility between CoRIMs from different suppliers, or is CoTL the intended mechanism (cf. the integrator example in Section 8.3.3.4)? With CoTL, each compatible combination would need its own CoTL, which reintroduces the combinatorial problem described above. If CoTL is intended, guidance on how to express alternatives there would be helpful.\n\n## Alternative\n\nAn alternative to the DMT based approach would be an explicit one-of choice in the `trustees` array, e.g., `trustees: [ + domain-type / [ 2* domain-type ] ]` where a nested array means \"one of\". This is more explicit but changes the CDDL, whereas the proposal above only clarifies existing semantics.",
+      "createdAt": "2026-12-18T09:14:57Z",
+      "updatedAt": "2026-12-18T09:14:57Z",
       "closedAt": null,
       "comments": []
     }
