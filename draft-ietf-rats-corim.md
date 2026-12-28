@@ -522,8 +522,7 @@ For an example profile definition, see {{-psa-endorsements}}.
 
 The CoRIM Entity is an instantiation of the Entity generic ({{sec-common-entity}}) using a `$corim-role-type-choice`.
 
-The only role defined in this specification for a CoRIM Entity is
-`manifest-creator`.
+The roles defined in this specification for a CoRIM Entity are `manifest-creator` and `manifest-signer`.
 
 The `$$corim-entity-map-extension` extension socket is empty in this
 specification.
@@ -534,7 +533,7 @@ specification.
 {::include cddl/corim-role-type-choice.cddl}
 ~~~
 
-The `corim-entity-map` MUST NOT contain two entities with the `manifest-signer` role.
+The `entities` array in a `corim-map` MUST NOT contain more than one `corim-entity-map` whose `role` includes `manifest-signer`.
 
 ## Signed CoRIM {#sec-corim-signed}
 
@@ -2640,6 +2639,8 @@ All available CoRIM tags are collected.
 
 CoRIM tags MUST be discarded if they have expired, or if they are not associated with an authenticated and authorized source, or if they have been revoked by an authorized source.
 Any CoRIM secured by a cryptographic mechanism that fails validation MUST be discarded.
+Any CoRIM whose `corim-map` violates the CDDL or another constraint in {{sec-corim-map}} MUST be discarded.
+Tags inside a CoRIM are validated individually after extraction, so an invalid tag does not cause the whole CoRIM to be discarded.
 
 If the Verifier fetches a resource identified by a `corim-locator-map` ({{sec-corim-locator-map}}) that includes a `thumbprint`, it MUST check the fetched resource against `thumbprint` following the rules in {{sec-cmp-digests}}, with the digests computed over the fetched resource in place of the ACS-ECT digests.
 If that check fails, the Verifier MUST NOT use the fetched resource.
