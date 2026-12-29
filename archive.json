@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-12-20T04:36:51.366767+00:00",
+  "timestamp": "2026-12-29T06:48:25.307654+00:00",
   "repo": "ietf-rats-wg/draft-ietf-rats-corim",
   "labels": [
     {
@@ -15563,11 +15563,11 @@
       "authorAssociation": "COLLABORATOR",
       "assignees": [],
       "labels": [
-        "Info_or_Data_Model"
+        "Info or Data Model"
       ],
       "body": "https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#section-4.1.5-2 says\n\n>The only role defined in this specification for a CoRIM Entity is manifest-creator.\n\nHowever https://ietf-rats-wg.github.io/draft-ietf-rats-corim/draft-ietf-rats-corim.html#section-4.1.5-4 says\n```\n$corim-role-type-choice /= &(manifest-creator: 1)\n$corim-role-type-choice /= &(manifest-signer: 2)\n```\nIn addition\n>The corim-entity-map MUST NOT contain two entities with the manifest-signer role.\n\nshould be (something like)\n>The corim-entity-map MUST NOT contain two or more entities with the manifest-signer role.",
       "createdAt": "2026-09-05T23:38:43Z",
-      "updatedAt": "2026-09-05T23:38:43Z",
+      "updatedAt": "2026-12-28T22:55:22Z",
       "closedAt": null,
       "comments": []
     },
@@ -15648,7 +15648,7 @@
       ],
       "body": "- **Location:** [L527](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L527); [`cddl/corim-entity-map.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/corim-entity-map.cddl), [`cddl/corim-map.cddl`](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/cddl/corim-map.cddl)\n- **Prior art:** PARTIAL \u2014 [#631](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/631) proposes fixing the wording to \"two or more\"; it does not note that the constraint names the wrong object (a single `corim-entity-map` describes one entity). Add that as a comment there.\n\n[L527](https://github.com/ietf-rats-wg/draft-ietf-rats-corim/blob/d387838ebafd6506c689dd9a663f54c0a942c464/draft-ietf-rats-corim.md?plain=1#L527): *\"The `corim-entity-map` MUST NOT contain two entities with the `manifest-signer` role.\"*\n\nA `corim-entity-map` is an instantiation of `entity-map<>` and describes exactly **one** entity; it can never contain two. The set of entities lives in `corim-map`'s `entities` member (`? &(entities: 5) => [ + corim-entity-map ]`). As written the requirement is vacuously satisfiable and the intended constraint is unenforced.\n\n**Fix:** Restate as a constraint on `corim-map`: *\"The `entities` array in a `corim-map` MUST NOT contain more than one `corim-entity-map` whose `role` includes `manifest-signer`.\"* State what a Verifier does when the constraint is violated.\n\n---\n_This was flagged by Claude Code (claude-opus-5[1m]) during an automated review of the document._",
       "createdAt": "2026-09-09T17:50:45Z",
-      "updatedAt": "2026-10-07T15:17:08Z",
+      "updatedAt": "2026-12-28T22:55:21Z",
       "closedAt": null,
       "comments": []
     },
@@ -17455,6 +17455,22 @@
       "body": "## Use case\n\nThe Reference Values of an Attester are often provided by several CoRIMs from different suppliers, e.g., firmware, OS and application. An application CoRIM is typically valid together with more than one OS CoRIM, e.g., an application image released for OS build A or OS build B, which in turn runs on firmware X or firmware Y. The Verifier must accept the application only if one of the compatible OS builds has been appraised. Enumerating every valid combination in a single CoRIM does not scale, as the components are released independently and the number of combinations grows multiplicatively.\n\nIf this is not the right place to bring this up, please let me know. I'd also be happy to discuss this in any other forum that might be more appropriate.\n\nThe requirement came up in the context of attesting Confidential VMs (partially augmented with vTPMs) running complex software stacks on commodity operating systems. Our goal is to trace each reference value back to its corresponding source code revision and support updating these values as the software evolves.\n\n## Problem\n\nThe draft does not clearly define how such alternatives are expressed:\n\n1. Section 5.1.11.2 is ambiguous on whether a TDT requires all or any trustees. It states that \"an environment can only be fully trusted if one or more trustee environments have been appraised and found to be trustworthy\", but also that a candidate \"can only be trusted if the trustee environments it depends on exist\" and that \"a trust appraisal of domain-id is not complete without appraisal of the trustees\".\n\n2. A DMT is only added to the ACS if all members match (Section 8.3.4.3.4). The only way to express alternatives is therefore several DMTs with the same domain-id, one per alternative composition. The draft neither allows nor forbids this, and does not define the result if more than one of them matches.\n\n3. In Figure 49, the inner `BREAK` on a trustee that is not a member exits the trustee loop and then reaches `RETURN TRUE`. A dm-item with a matching environment is thus accepted even if the trustees are not members of it. If my understanding is correct, this is a bug. I can also open a separate issue and propose a fix if desired. \n\n## Proposed changes\n\n- Section 5.1.11.2: State that a TDT requires all listed trustees and remove the \"one or more\" wording.\n- Section 5.1.11.1 and 8.3.4.3.4: Explicitly allow multiple DMTs with the same domain-id. Each DMT describes an alternative composition of the domain, and the domain is added to the ACS if any of them matches. Define the outcome if several match, e.g., one Domain ECT per matching DMT.\n- Add a short example showing alternatives, for example:\n\n  ```\n  DMT(base, [os-a])\n  DMT(base, [os-b])\n  DMT(app-domain, [app, base])\n  TDT(app-domain, [base])\n  ```\n  `app-domain` is trusted if `app` and either `os-a` or `os-b` have been appraised.\n- Figure 49: Continue with the next dm-item if a trustee is not a member, and only return true if all trustees are members.\n\n## Open question\n\nAre domain triples intended for expressing compatibility between CoRIMs from different suppliers, or is CoTL the intended mechanism (cf. the integrator example in Section 8.3.3.4)? With CoTL, each compatible combination would need its own CoTL, which reintroduces the combinatorial problem described above. If CoTL is intended, guidance on how to express alternatives there would be helpful.\n\n## Alternative\n\nAn alternative to the DMT based approach would be an explicit one-of choice in the `trustees` array, e.g., `trustees: [ + domain-type / [ 2* domain-type ] ]` where a nested array means \"one of\". This is more explicit but changes the CDDL, whereas the proposal above only clarifies existing semantics.",
       "createdAt": "2026-12-18T09:14:57Z",
       "updatedAt": "2026-12-18T09:14:57Z",
+      "closedAt": null,
+      "comments": []
+    },
+    {
+      "number": 762,
+      "id": "I_kwDOH6-tI88AAAABtYvbQg",
+      "title": "draft-12: coswid-triple-record requires 0 for each CoSWID tag identifier",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/issues/762",
+      "state": "OPEN",
+      "author": "b7n0de",
+      "authorAssociation": "NONE",
+      "assignees": [],
+      "labels": [],
+      "body": "One rule in the CDDL of draft-12 accepts no real CoSWID tag identifier.\n\n### What does not fit\n\n- **The rule.** In Figure 9 and Appendix A, `coswid-triple-record` ends in `[ + coswid.tag-id ]`. In RFC 9393, `tag-id` is the map key 0, not the type of the identifier.\n- **Since when.** draft-09 has `[ + concise-swid-tag-id ]` and `concise-swid-tag-id = text / bstr .size 16`. #530 changed the list to `[ + coswid.tag-id ]` and removed the local definition of `concise-swid-tag-id`.\n- **The effect.** With the CDDL of Appendix A, the `cddl` tool (0.12.14) accepts the list `[0]` there. It rejects `[\"example.com/firmware-1\"]` and a list with a 16-byte string.\n- **Already noted in #735.** That pull request names this error and says it is separate from the PR. I found no issue for it, so this is one.\n\n### A possible fix\n\nBring the two lines of draft-09 back. With them, the tool accepts both identifiers and rejects 0.\n\nAssisted by little helpers.\n",
+      "createdAt": "2026-12-28T19:26:20Z",
+      "updatedAt": "2026-12-28T19:26:20Z",
       "closedAt": null,
       "comments": []
     }
@@ -100015,7 +100031,7 @@
       ],
       "body": "Fix #658.\n\nImplements option A from the 21-Oct-2026 weekly call, plus the mechanical fixes.\n\n**Type identifier**\n- The Collection CMW type becomes `tag:ietf.org,2026:corim`, which is a valid RFC 4151 tag URI. `tag:{{&SELF}}:corim` was rendered literally and wasn't valid.\n- The local reference form becomes `tag:ietf.org,2026:corim:local,`_tag-id-tstr_ for the same reason.\n- This still needs confirming with the CMW authors, since the CMW draft points to this section.\n\n**CDDL** (`cddl/cmw-corim-collection.cddl`)\n- `tagged-corim-map` (undefined) \u2192 `tagged-unsigned-corim-map`.\n- `TBD1` \u2192 the named rule `rim-cbor-content-format`, set to the placeholder 65000 (CoAP Content-Format experimental range), with an RFC Editor note to substitute the assigned ID. The IANA table still says TBD1.\n\n**Build**\n- New `cmwc` check target with the CoRIM fragments, so `make -C cddl check` and the draft build (and so CI) now compile the collection CDDL and validate its example.\n\n**Example** (`cddl/examples/cmw-corim-collection.diag`). It had never been validated, and several parts didn't match the CDDL:\n- `ref-claims` was a map, not a list of `measurement-map`.\n- The profile-specific key `-404` in `measurement-values-map` became `raw-value` with `tagged-bytes`.\n- The CoSWID key `4294967295` with a map value isn't allowed by RFC 9393's `any-attribute`, so it was removed.\n- `profile` and `href` values were plain text instead of `uri` (tag 32). The profile tag URIs also used `/` where RFC 4151 needs `:`.\n- The `coswid-triples` entry was removed. `coswid-triple-record` uses `coswid.tag-id`, which RFC 9393 defines as the map key `0`, not the tag-id type, so no real tag ID validates against it. That bug is separate from this PR.\n\nCI now builds and validates the collection CDDL and example, and passes.\n",
       "createdAt": "2026-10-21T18:04:04Z",
-      "updatedAt": "2026-11-01T22:33:12Z",
+      "updatedAt": "2026-12-28T20:37:13Z",
       "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
       "baseRefName": "main",
       "baseRefOid": "0a8f0fe6fa43ab995b573f8de041bc2d36dde554",
@@ -101549,6 +101565,32 @@
           "comments": []
         }
       ]
+    },
+    {
+      "number": 763,
+      "id": "PR_kwDOH6-tI88AAAABbBnfyg",
+      "title": "Correct the CoRIM entity roles and manifest-signer limit",
+      "url": "https://github.com/ietf-rats-wg/draft-ietf-rats-corim/pull/763",
+      "state": "OPEN",
+      "author": "steven-bellock",
+      "authorAssociation": "COLLABORATOR",
+      "assignees": [],
+      "labels": [],
+      "body": "Fix #639.\nFix #631.\n\n- The limit of one `manifest-signer` now applies to the `entities` array of `corim-map`. It was stated on `corim-entity-map`, which describes a single entity, so it could never be broken.\n- The text now says there are two CoRIM Entity roles, as the CDDL does.\n- CoRIM Selection now says that a CoRIM is discarded if its `corim-map` violates the CDDL or another constraint in the CoRIM Map section. An invalid tag inside a CoRIM is still discarded on its own.\n\n#422 added the limit because `corim-signer-map` names a single signer. Since #718, several authorities can sign a CoRIM. This PR keeps the limit; please say if it should change.\n\nI couldn't build the draft locally.\n",
+      "createdAt": "2026-12-28T22:55:20Z",
+      "updatedAt": "2026-12-28T23:09:20Z",
+      "baseRepository": "ietf-rats-wg/draft-ietf-rats-corim",
+      "baseRefName": "main",
+      "baseRefOid": "3199f3bee90095b182f1e36d53c3d534efb8521a",
+      "headRepository": "steven-bellock/draft-ietf-rats-corim",
+      "headRefName": "fix-639",
+      "headRefOid": "40b27da6cedb45bf0b5974e1946b967165a0e443",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
     }
   ]
 }
